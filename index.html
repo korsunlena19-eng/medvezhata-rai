@@ -922,6 +922,188 @@ body.is-touch .stat-value { font-size: 18px; }
 body.is-touch .card-foot { margin-top: 10px; }
 body.is-touch .win-rays { width: 520px; height: 520px; }
 
+/* ================== Карта биомов ================== */
+.title-actions .btn { white-space: nowrap; }
+.map-screen {
+  z-index: 15;
+  align-items: stretch;
+  justify-content: center;
+  overflow: auto;
+  padding: 22px 20px;
+  color: #fff8ec;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 209, 102, 0.13), transparent 38%),
+    radial-gradient(circle at 84% 86%, rgba(110, 190, 255, 0.14), transparent 42%),
+    linear-gradient(180deg, #112a4c 0%, #0a1d38 48%, #07152a 100%);
+}
+.map-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 78% 14%, #fff 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 34% 82%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 62% 64%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 91% 44%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 7% 66%, #fff 50%, transparent 52%);
+}
+.map-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 96vw);
+  margin: auto;
+  padding: 18px 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.map-badge {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  background: rgba(255, 209, 102, 0.10);
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+.map-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.04;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(6, 24, 50, 0.45), 0 16px 40px rgba(0, 20, 50, 0.5);
+}
+.map-sub {
+  margin: 0 0 8px;
+  max-width: 680px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 248, 236, 0.76);
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+  margin-top: 6px;
+}
+.biome-card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 224px;
+  padding: 16px 12px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(165deg, var(--card-a) 0%, var(--card-b) 100%);
+  color: #fff;
+  font-family: var(--font);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 8, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.17s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.biome-card::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -34%;
+  width: 150%;
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--card-glow) 0%, transparent 67%);
+  pointer-events: none;
+  z-index: -1;
+}
+.biome-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 30%, rgba(0, 0, 0, 0.16) 100%);
+  pointer-events: none;
+}
+.biome-card:hover, .biome-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 22px 44px rgba(0, 8, 22, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.biome-card:active { transform: translateY(-1px) scale(0.99); }
+.biome-paradise { --card-a: #2f7854; --card-b: #123b4c; --card-glow: rgba(255, 209, 102, 0.42); }
+.biome-ad { --card-a: #7a2b1c; --card-b: #2a0c0d; --card-glow: rgba(255, 130, 50, 0.48); }
+.biome-god { --card-a: #a97d2f; --card-b: #4a3616; --card-glow: rgba(255, 243, 196, 0.48); }
+.biome-plane { --card-a: #26679d; --card-b: #0b2747; --card-glow: rgba(180, 225, 255, 0.46); }
+.biome-ship { --card-a: #176675; --card-b: #08242e; --card-glow: rgba(130, 235, 235, 0.42); }
+.biome-icon {
+  font-size: 38px;
+  line-height: 1.15;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+}
+.biome-name {
+  font-family: var(--font-head);
+  font-size: 27px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.biome-desc {
+  font-size: 12px;
+  line-height: 1.36;
+  color: rgba(255, 248, 236, 0.82);
+  min-height: 32px;
+}
+.biome-boss {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 248, 236, 0.9);
+  line-height: 1.3;
+}
+.biome-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.map-back { margin-top: 8px; }
+body.is-touch .map-screen { align-items: flex-start; padding: 10px 10px; }
+body.is-touch .map-inner { padding: 6px 0 12px; gap: 4px; width: min(1120px, 96vw); }
+body.is-touch .map-badge, body.is-touch .map-sub { display: none; }
+body.is-touch .map-title { font-size: clamp(22px, 5vw, 30px); margin-bottom: 2px; }
+body.is-touch .map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+body.is-touch .biome-card { min-height: 0; padding: 8px 6px 8px; border-radius: 14px; gap: 3px; }
+body.is-touch .biome-icon { font-size: 24px; }
+body.is-touch .biome-name { font-size: 16px; }
+body.is-touch .biome-desc { display: none; }
+body.is-touch .biome-boss { font-size: 9.5px; line-height: 1.2; }
+body.is-touch .biome-go { font-size: 10px; padding: 3px 8px; margin-top: 2px; }
+body.is-touch .map-back { margin-top: 6px; padding: 8px 14px; font-size: 12px; }
+@media (orientation: portrait) {
+  body.is-touch .map-inner { width: min(560px, 94vw); }
+  body.is-touch .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.is-touch .biome-desc { display: block; font-size: 11px; }
+  body.is-touch .map-badge { display: inline-block; }
+}
+
 </style>
 </head>
 <body>
@@ -935,7 +1117,7 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
     <div class="hud-top">
       <div class="hud-left">
         <div class="hud-panel hud-biome">
-          <div class="hud-kicker"><span class="pulse-dot"></span> БИОМ · РАЙ</div>
+          <div class="hud-kicker"><span class="pulse-dot"></span> <span id="biome-label">БИОМ · РАЙ</span></div>
           <div class="hud-stars" id="hud-stars">
             <svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.86 6.02 6.54.86-4.82 4.55 1.22 6.52L12 17.35 6.2 20.55l1.22-6.52L2.6 9.48l6.54-.86z"/></svg>
             <span id="star-count">0</span><span id="stars-total" class="hud-stars-total">/ 12</span>
@@ -961,7 +1143,7 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
 
     <!-- Босс: здоровье, спасённые медвежата и сердца игрока -->
     <div id="boss-hud" class="boss-hud hidden">
-      <div class="boss-head"><span class="boss-name">Теневой Король</span><span class="boss-tag">Босс</span></div>
+      <div class="boss-head"><span class="boss-name" id="boss-name">Теневой Король</span><span class="boss-tag">Босс</span></div>
       <div class="boss-pips" id="boss-pips" aria-label="Здоровье босса">
         <span class="boss-pip"></span><span class="boss-pip"></span><span class="boss-pip"></span>
       </div>
@@ -1021,7 +1203,7 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
   <!-- ================= Титульный экран ================= -->
   <section id="screen-title" class="screen title-screen hidden">
     <div class="title-inner">
-      <div class="title-badge">ДЕМО · БИОМ «РАЙ»</div>
+      <div class="title-badge">ПЯТЬ БИОМОВ · 3D-ПЛАТФОРМЕР</div>
       <div class="title-logo">
         <img src="data:image/png;base64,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" alt="Иконка медвежонка" class="title-icon">
         <div>
@@ -1029,16 +1211,16 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
           <p class="title-sub">3D-платформер о добром медвежонке</p>
         </div>
       </div>
-      <p class="title-desc">Прыгай по парящим островам рая, собирай звёзды мёда, открой Радужные врата — а за ними сразись с Теневым Королём и спаси медвежат из клеток.</p>
+      <p class="title-desc">Пять биомов — Рай, Ад, Бог, Самолёт и Корабль. Собирай звёзды мёда, открывай врата, побеждай боссов и спасай медвежат из клеток. Управление работает и на телефоне.</p>
       <div class="title-pills">
-        <span class="pill">★ 12 звёзд мёда</span>
-        <span class="pill">☁ Облачные тропы</span>
-        <span class="pill">❖ Радужные врата</span>
-        <span class="pill">♛ Босс: Теневой Король</span>
+        <span class="pill">★ 5 биомов</span>
+        <span class="pill">♛ 5 боссов</span>
         <span class="pill">♥ Спасение медвежат</span>
+        <span class="pill">☁ Рай · 🔥 Ад · ☀ Бог · ✈ Самолёт · ⚓ Корабль</span>
       </div>
       <div class="title-actions">
         <button id="btn-start" class="btn btn-primary btn-big"><span class="btn-play">▶</span> Начать приключение</button>
+        <button id="btn-map-title" class="btn btn-ghost btn-big"><span aria-hidden="true">🗺</span> Карта биомов</button>
         <span class="title-hint desktop-only">или <kbd>Enter</kbd></span>
       </div>
       <div class="title-controls desktop-only">
@@ -1049,7 +1231,6 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
         <div><kbd>Esc</kbd><span>пауза</span></div>
       </div>
       <div class="title-touch-note">На телефоне управление появится на экране: джойстик слева, обзор свайпом справа, кнопки прыжка и бега внизу.</div>
-      <div class="title-future desktop-only">Дальше в планах: <span>Ад</span><span>Бог</span><span>Самолёт</span><span>Корабль</span></div>
     </div>
     <div class="title-credit">Демо-версия · WebGL2 · работает офлайн</div>
   </section>
@@ -1074,6 +1255,7 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
       </div>
       <div class="card-actions">
         <button id="btn-resume" class="btn btn-primary">Продолжить</button>
+        <button id="btn-map-pause" class="btn"><span aria-hidden="true">🗺</span> Карта биомов</button>
         <button id="btn-restart-pause" class="btn">Начать заново</button>
         <button id="btn-menu" class="btn btn-ghost">В меню</button>
       </div>
@@ -1099,9 +1281,57 @@ body.is-touch .win-rays { width: 520px; height: 520px; }
       <p id="win-note" class="win-note"></p>
       <div class="card-actions">
         <button id="btn-again" class="btn btn-primary">Играть снова</button>
+        <button id="btn-map-win" class="btn"><span aria-hidden="true">🗺</span> Карта биомов</button>
         <button id="btn-menu-win" class="btn btn-ghost">В меню</button>
       </div>
-      <p class="card-foot desktop-only">Дальше: биомы «Ад», «Бог», самолёт и корабль.</p>
+      <p class="card-foot desktop-only">Все биомы — на карте. Выбирай следующий мир.</p>
+    </div>
+  </section>
+
+  <!-- ================= Карта биомов ================= -->
+  <section id="screen-map" class="screen map-screen hidden">
+    <div class="map-inner">
+      <div class="map-badge">ПУТЕШЕСТВИЕ ПО ПЯТИ МИРАМ</div>
+      <h2 class="map-title">Карта биомов</h2>
+      <p class="map-sub">Выбирай мир и заходи. В каждом — свой путь, свой босс и три медвежонка в клетках.</p>
+      <div class="map-grid">
+        <button class="biome-card biome-paradise" data-biome="paradise" type="button">
+          <span class="biome-icon" aria-hidden="true">☁</span>
+          <span class="biome-name">Рай</span>
+          <span class="biome-desc">Небесные острова, сад облаков и Радужные врата.</span>
+          <span class="biome-boss">♛ Теневой Король</span>
+          <span class="biome-go">Войти →</span>
+        </button>
+        <button class="biome-card biome-ad" data-biome="ad" type="button">
+          <span class="biome-icon" aria-hidden="true">🔥</span>
+          <span class="biome-name">Ад</span>
+          <span class="biome-desc">Лавовые острова, огненные врата и пекло под ногами.</span>
+          <span class="biome-boss">♛ Огненный Король</span>
+          <span class="biome-go">Войти →</span>
+        </button>
+        <button class="biome-card biome-god" data-biome="god" type="button">
+          <span class="biome-icon" aria-hidden="true">☀</span>
+          <span class="biome-name">Бог</span>
+          <span class="biome-desc">Золотые чертоги, облака и свет Небесных врат.</span>
+          <span class="biome-boss">♛ Небесный Страж</span>
+          <span class="biome-go">Войти →</span>
+        </button>
+        <button class="biome-card biome-plane" data-biome="plane" type="button">
+          <span class="biome-icon" aria-hidden="true">✈</span>
+          <span class="biome-name">Самолёт</span>
+          <span class="biome-desc">Курс на летающую крепость: трап, крылья и небесный бой.</span>
+          <span class="biome-boss">♛ Капитан Гроза</span>
+          <span class="biome-go">Войти →</span>
+        </button>
+        <button class="biome-card biome-ship" data-biome="ship" type="button">
+          <span class="biome-icon" aria-hidden="true">⚓</span>
+          <span class="biome-name">Корабль</span>
+          <span class="biome-desc">Морской путь: палуба, мачты и капитанский мостик.</span>
+          <span class="biome-boss">♛ Морской Владыка</span>
+          <span class="biome-go">Войти →</span>
+        </button>
+      </div>
+      <button id="btn-map-back" class="btn btn-ghost map-back" type="button">← Назад</button>
     </div>
   </section>
 
@@ -3309,6 +3539,33 @@ void main() {
 
       this.build();
       this.totalStars = this.coins.length;
+
+      // ---- общие данные биома для интерфейса и переключения миров ----
+      this.id = 'paradise';
+      this.displayName = 'РАЙ';
+      this.bossName = 'Теневой Король';
+      this.arenaCheckpointIndex = 3;
+      this.arenaTitle = 'ЛОГОВО КОРОЛЯ';
+      this.arenaBannerSub = 'Победи Теневого Короля и спаси медвежат';
+      this.bossHint = 'Двойной прыжок на сияние над короной — это слабое место Короля!';
+      this.arenaObjective = 'Двойной прыжок на сияние над короной — и уворачивайся от ударов!';
+      this.retryToast = 'Король силён! Попробуй ещё раз — клетки снова заперты';
+      this.defeatToast = 'Теневой Король побеждён!';
+      this.banner = { kicker: 'Биом', title: 'РАЙ', sub: 'Небесные острова и Радужные врата' };
+      this.gateName = 'Радужные врата';
+      this.openHint = 'Радужные врата открыты!';
+      this.objectiveClosed = 'Собери звёзды мёда и открой Радужные врата';
+      this.objectiveOpen = 'Войди в сияние Радужных врат';
+      this.gateClosedHint = 'До врат: ещё %n звёзд';
+      this.gateOpenToast = 'Радужные врата открылись! Иди к сиянию';
+      this.lockedToast = 'Врата закрыты: не хватает %n звёзд мёда';
+      this.checkpointNames = { 1: 'Сад облаков', 2: 'Радужные врата', 3: 'Логово Короля' };
+      this.finalTexts = {
+        kicker: 'Финал «Рай» пройдено',
+        title: 'Медвежата спасены!',
+        sub: 'Ты победил Теневого Короля и освободил всех медвежат из клеток.',
+        incomplete: 'В Раю осталось ещё '
+      };
     }
 
     /* ==================== построение ==================== */
@@ -4339,6 +4596,1024 @@ void main() {
 
 </script>
 <script>
+/* Медвежата: Рай — новые биомы: Ад, Бог, Самолёт, Корабль */
+(function (global) {
+  'use strict';
+
+  const GEO = GLX.GEO;
+  const SUN = global.V.normalize([-0.45, 0.80, 0.42]);
+  const BASE_Y = 1.0; // стартовый остров приподнят над «морем облаков»
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function vary(c, k) {
+    return [
+      Math.max(0, Math.min(1, c[0] * k)),
+      Math.max(0, Math.min(1, c[1] * k)),
+      Math.max(0, Math.min(1, c[2] * k))
+    ];
+  }
+  function mixc(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+
+  const CUB_BASE = {
+    fur: [0.78, 0.56, 0.34], furDark: [0.63, 0.44, 0.26], belly: [0.99, 0.9, 0.76],
+    innerEar: [0.95, 0.72, 0.6], muzzle: [0.99, 0.9, 0.76], paw: [0.5, 0.32, 0.2],
+    scarfStripe: [1, 1, 1], blush: [0.97, 0.65, 0.58]
+  };
+
+  class BiomeWorld {
+    constructor(R, spec) {
+      this.R = R;
+      this.U = R.units;
+      this.gl = R.gl;
+      this.spec = spec;
+      this.id = spec.id;
+      this.displayName = spec.displayName;
+      this.bossName = spec.bossName;
+      this.seed = spec.seed;
+      this.requiredStars = spec.requiredStars || 3;
+      this.arenaCheckpointIndex = 2;
+
+      // интерфейсные тексты и подсказки
+      this.banner = spec.banner;
+      this.gateName = spec.gateName;
+      this.openHint = spec.openHint;
+      this.objectiveClosed = spec.objectiveClosed;
+      this.objectiveOpen = spec.objectiveOpen;
+      this.gateClosedHint = spec.gateClosedHint || 'До врат: ещё %n звёзд';
+      this.gateOpenToast = spec.gateOpenToast;
+      this.lockedToast = spec.lockedToast;
+      this.arenaTitle = spec.arenaTitle;
+      this.arenaBannerSub = spec.arenaBannerSub;
+      this.bossHint = spec.bossHint;
+      this.arenaObjective = spec.arenaObjective;
+      this.retryToast = spec.retryToast;
+      this.defeatToast = spec.defeatToast;
+      this.checkpointNames = spec.checkpointNames;
+      this.finalTexts = spec.finalTexts;
+
+      // окружение и физика
+      this.platforms = [];
+      this.roots = [];
+      this.coins = [];
+      this.checkpoints = [];
+      this.bouncePads = [];
+      this.moving = [];
+      this.butterflies = [];
+      this.ripples = [];
+      this.staticMeshes = [];
+      this.npc = null;
+      this.portal = null;
+      this.arena = null;
+      this.time = 0;
+      this.random = rng(spec.seed || 20261217);
+      this.glows = [];
+      this.spinners = [];
+      this.spawn = { x: 0, y: BASE_Y, z: 10, yaw: Math.PI };
+
+      this.env = spec.theme.env;
+      this.skyColors = spec.theme.sky;
+      this.sea = spec.theme.sea;
+      this.shadow = spec.theme.shadow;
+      this.themeMain = spec.theme;
+      this.themeArena = {
+        env: spec.theme.env,
+        sky: spec.theme.sky,
+        sea: spec.theme.sea,
+        shadow: { center: [5, 16.5, -115.5], half: 44 }
+      };
+
+      this.build();
+      this.totalStars = this.coins.length;
+    }
+
+    /* ==================== построение мира ==================== */
+    build() {
+      const spec = this.spec, U = this.U, gl = this.gl;
+      const B = spec.boss, fx = spec.fx;
+      const p = this.palette = Object.assign({
+        top: [0.5, 0.6, 0.45], side: [0.4, 0.3, 0.2], rock: [0.4, 0.4, 0.45],
+        pathA: [0.85, 0.8, 0.65], pathB: [0.95, 0.9, 0.75],
+        runeA: [0.8, 0.6, 1.0], runeB: [0.4, 0.8, 1.0], runeC: [1.0, 0.9, 1.0],
+        crystalA: [0.7, 0.5, 1.0], crystalB: [0.4, 0.8, 1.0], crystalGlow: [0.68, 0.48, 1.0],
+        gateA: [0.55, 0.65, 1.0], gateB: [1.0, 0.85, 0.5], gateC: [1.0, 0.85, 0.6],
+        cloudA: [1, 1, 1], cloudB: [0.88, 0.93, 1.0],
+        bar: [0.5, 0.48, 0.66], ped: [0.3, 0.25, 0.45], pedTop: [0.4, 0.33, 0.58],
+        accentA: [1.0, 0.85, 0.5], accentB: [1.0, 0.55, 0.3],
+        leafA: [0.3, 0.55, 0.3], leafB: [0.45, 0.7, 0.4],
+        glowA: [0.7, 0.5, 1.0], glowB: [0.4, 0.8, 1.0]
+      }, spec.palette || {});
+
+      const main = new GLX.MeshBuilder();
+      const soft = new GLX.MeshBuilder();
+      const mainCyl = GEO.cylinder(24, 0.985, 1, true);
+      const sideCyl = GEO.cylinder(20, 0.97, 0.64, true);
+      const tipCyl = GEO.cylinder(16, 0.64, 0.03, true);
+      const rockGeo = GEO.sphere(10, 8);
+      const leafGeo = GEO.sphere(14, 9);
+      const tinyGeo = GEO.sphere(7, 5);
+
+      const addIsland = (x, y, z, r, depth) => {
+        main.put(mainCyl, [x, y - 0.22, z], [r, 0.45, r], null, p.top);
+        main.put(mainCyl, [x, y - 0.47, z], [r * 0.985, 0.10, r * 0.985], null, vary(p.top, 0.82));
+        main.put(sideCyl, [x, y - 0.52 - depth * 0.5, z], [r, depth, r], null, p.side);
+        main.put(sideCyl, [x, y - 0.52 - depth * 0.75, z], [r * 0.86, depth * 0.5, r * 0.86], null, vary(p.side, 0.8));
+        main.put(tipCyl, [x, y - 0.52 - depth - depth * 0.55, z], [r, depth * 1.1, r], null, p.rock);
+        const n = Math.max(3, Math.round(r / 3));
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + 0.4;
+          const rr = r * (0.68 + 0.12 * ((i * 37) % 3) / 3);
+          const s = 0.8 + r * 0.06 + 0.3 * ((i * 53) % 4) / 4;
+          main.put(rockGeo, [x + Math.cos(a) * rr, y - 0.9 - depth * (0.25 + 0.25 * ((i * 17) % 3) / 3), z + Math.sin(a) * rr],
+            [s, s * 0.8, s], [0.3 * i, a, 0.2 * i], i % 2 ? p.rock : vary(p.rock, 0.82));
+        }
+      };
+
+      const addRock = (x, y, z, s, color) => {
+        main.put(rockGeo, [x, y + s * 0.32, z], [s, s * 0.75, s * 0.9], [0.2, s * 3.1, 0.15], color || p.rock);
+        main.put(tinyGeo, [x + s * 0.75, y + s * 0.16, z + s * 0.3], [s * 0.4, s * 0.32, s * 0.36], [0.1, 0.6, 0.2], vary(p.rock, 1.15));
+      };
+
+      const addTree = (x, y, z, o) => {
+        o = o || {};
+        const h = o.h || 3.2, tr = o.tr || 0.45, cr = o.cr || 1.8;
+        main.put(GEO.cylinder(12, 0.52, 0.92, true), [x, y + h / 2, z], [tr, h, tr], [0, o.seed || 0.4, 0], vary(p.side, 1.1));
+        for (let k = 0; k < 4; k++) {
+          const a = k * Math.PI / 2 + 0.6;
+          main.put(tinyGeo, [x + Math.cos(a) * tr * 0.85, y + tr * 0.2, z + Math.sin(a) * tr * 0.85],
+            [tr * 0.55, tr * 0.4, tr * 0.85], [0, -a, 0], vary(p.side, 0.8));
+        }
+        const blobs = [
+          [0, 0.30, 0, 1.0, 0.0], [0.82, 0.02, 0.22, 0.74, 0.10], [-0.80, 0.08, -0.18, 0.80, 0.16],
+          [0.10, 0.12, -0.80, 0.72, 0.12], [-0.12, 0.18, 0.76, 0.70, 0.06], [0.14, 1.0, 0.06, 0.62, 0.25],
+          [-0.40, 0.84, -0.26, 0.55, 0.20]
+        ];
+        for (let i = 0; i < blobs.length; i++) {
+          const b = blobs[i];
+          main.put(leafGeo, [x + b[0] * cr, y + h + b[1] * cr, z + b[2] * cr],
+            [b[3] * cr, b[3] * cr * 0.82, b[3] * cr], [0, i * 0.7, 0], mixc(p.leafA, p.leafB, b[4]));
+        }
+      };
+
+      const addStar = (x, y, z, index) => {
+        const root = N.create(null, null, { name: 'star' + index });
+        root.pos = [x, y, z];
+        const color = spec.starColor || [1.0, 0.82, 0.30];
+        const star = N.part(root, U.star, color, [0, 0, 0], [0.55, 0.55, 0.55], [0, 0, 0], {
+          emissive: [color[0] * 0.42, color[1] * 0.28, color[2] * 0.04], specular: 0.7, shininess: 42
+        });
+        const glow = N.create(U.ring, [1, 0.86, 0.45], { shader: 'unlit', blend: 'additive', alpha: 0.22, castShadow: false });
+        glow.scale = [0.82, 0.82, 0.82];
+        N.add(root, glow);
+        this.roots.push(root);
+        this.coins.push({ index: index, root: root, star: star, glow: glow, base: [x, y, z], phase: index * 0.8, collected: false });
+      };
+
+      // светящийся узел: сфера, кольцо-гало или луч
+      const addGlow = (x, y, z, color, scale, alpha, speed, phase, mesh, rot) => {
+        let sx, sy, sz;
+        if (typeof scale === 'number') { sx = sy = sz = scale; }
+        else { sx = scale[0]; sy = scale[1]; sz = scale[2]; }
+        const node = N.create(mesh || U.sphereLow, color, { shader: 'unlit', blend: 'additive', alpha: alpha, castShadow: false });
+        node.pos = [x, y, z];
+        node.scale = [sx, sy, sz];
+        if (rot) node.rot = [rot[0], rot[1], rot[2]];
+        this.roots.push(node);
+        this.glows.push({ node: node, base: [sx, sy, sz], alpha: alpha, speed: speed || 1.7, phase: phase || 0 });
+        return node;
+      };
+
+      const addCloud = (x, y, z, s, i) => {
+        soft.put(GEO.sphere(16, 10), [x, y, z], [s, s * 0.42, s * 0.8], [0, i, 0], p.cloudA);
+        for (let k = 0; k < 4; k++) {
+          const a = k * 1.57 + i * 0.7;
+          soft.put(GEO.sphere(14, 8), [x + Math.cos(a) * s * 0.62, y - s * 0.12, z + Math.sin(a) * s * 0.5],
+            [s * 0.46, s * 0.32, s * 0.42], [0, a, 0], p.cloudB);
+        }
+        soft.put(GEO.sphere(14, 8), [x - s * 0.15, y + s * 0.22, z], [s * 0.5, s * 0.34, s * 0.5], null, p.cloudA);
+      };
+
+      const AR = { x: 5, y: 15, z: -116, r: 11 };
+
+      // ------------------------------------------------------------------
+      // ГЛАВНЫЙ ОСТРОВ A + ступени + остров врат
+      // ------------------------------------------------------------------
+      const A = { x: 0, y: BASE_Y, z: 4, r: 14 };
+      addIsland(A.x, A.y, A.z, A.r, 6.2);
+      this.disc(A.x, A.z, A.r - 0.25, A.y, 'A');
+
+      const steps = [
+        { x: -1.0, y: BASE_Y + 0.9, z: -14.0, r: 2.5 },
+        { x: 1.4, y: BASE_Y + 1.8, z: -21.0, r: 2.4 },
+        { x: -0.6, y: BASE_Y + 2.7, z: -28.0, r: 2.4 },
+        { x: 1.2, y: BASE_Y + 3.3, z: -35.0, r: 2.4 }
+      ];
+      for (let i = 0; i < steps.length; i++) {
+        const s = steps[i];
+        addIsland(s.x, s.y, s.z, s.r, 2.4);
+        this.disc(s.x, s.z, s.r - 0.1, s.y, 'S' + (i + 1));
+      }
+
+      const G = { x: 0, y: BASE_Y + 3.8, z: -41.5, r: 8.2 };
+      addIsland(G.x, G.y, G.z, G.r, 5.5);
+      this.disc(G.x, G.z, G.r - 0.25, G.y, 'G');
+
+      // дорожка по главному острову
+      const pathStyle = spec.pathStyle || 'stones';
+      if (pathStyle === 'stones') {
+        const pathZ = [8.0, 5.6, 3.2, 0.8, -1.6, -4.0, -6.4, -8.8];
+        for (let i = 0; i < pathZ.length; i++) {
+          main.put(GEO.cylinder(14, 1, 1, true), [Math.sin(i * 1.1) * 0.35, A.y + 0.02, pathZ[i]],
+            [0.8 - 0.03 * (i % 2), 0.05, (0.8 - 0.03 * (i % 2)) * 0.86], [0, i * 0.7, 0], i % 2 ? p.pathA : p.pathB);
+        }
+      } else if (pathStyle === 'runway') {
+        main.put(GEO.box(), [0, A.y + 0.03, -0.4], [0.26, 0.02, 16.2], null, p.pathA);
+        main.put(GEO.box(), [-2.2, A.y + 0.028, -0.4], [0.15, 0.02, 16.2], null, p.pathB);
+        main.put(GEO.box(), [2.2, A.y + 0.028, -0.4], [0.15, 0.02, 16.2], null, p.pathB);
+      } else if (pathStyle === 'deck') {
+        for (let i = 0; i < 11; i++) {
+          const zz = -8.6 + i * 2.05;
+          const rel = zz - A.z;
+          const half = Math.sqrt(Math.max(0, A.r * A.r - rel * rel));
+          const chord = half * 2 - 2.6;
+          if (chord < 1.5) continue;
+          main.put(GEO.box(), [A.x, A.y + 0.024, zz], [chord, 0.02, 0.14], null, i % 2 ? p.pathA : p.pathB);
+        }
+      }
+
+      // деревья (Бог, Корабль)
+      if (spec.trees && spec.trees.length) {
+        for (let i = 0; i < spec.trees.length; i++) {
+          const t = spec.trees[i];
+          addTree(t[0], A.y, t[1], { h: t[2], tr: t[3], cr: t[4], seed: t[5] || i });
+        }
+      }
+
+      // камни на главном острове (кроме палубы корабля)
+      if (spec.id !== 'ship') {
+        const rocks = [[-8.0, A.y, 7.6, 0.62], [8.4, A.y, 2.2, 0.5], [-6.8, A.y, -6.2, 0.58], [5.8, A.y, 10.4, 0.42]];
+        for (let i = 0; i < rocks.length; i++) addRock(rocks[i][0], rocks[i][1], rocks[i][2], rocks[i][3]);
+      }
+
+      // ------------------------------------------------------------------
+      // ЗВЁЗДЫ МЁДА (3)
+      // ------------------------------------------------------------------
+      addStar(4.8, BASE_Y + 2.15, -1.6, 0);
+      addStar(1.4, BASE_Y + 3.25, -21.0, 1);
+      addStar(1.2, BASE_Y + 4.8, -35.0, 2);
+
+      // ------------------------------------------------------------------
+      // ВРАТА БИОМА
+      // ------------------------------------------------------------------
+      const gateX = G.x, gateY = G.y + 3.25, gateZ = G.z - 2.9;
+      main.put(GEO.torus(3.0, 0.34, 28, 10), [gateX, gateY, gateZ], [1, 1, 1], null, p.gateA);
+      main.put(GEO.torus(2.42, 0.14, 24, 8), [gateX, gateY, gateZ], [1, 1, 1], null, p.gateC);
+      for (let s = -1; s <= 1; s += 2) {
+        main.put(GEO.cylinder(14, 0.28, 0.44, true), [gateX + s * 4.15, G.y + 1.45, gateZ + 0.1], [1, 2.9, 1], null, p.side);
+        main.put(GEO.sphere(14, 10), [gateX + s * 4.15, G.y + 2.95, gateZ + 0.1], [0.3, 0.3, 0.3], null, p.gateB);
+        addGlow(gateX + s * 4.15, G.y + 2.95, gateZ + 0.48, p.gateC, 0.7, 0.45, 1.8, s);
+      }
+      main.put(GEO.sphere(14, 10), [gateX, G.y + 6.45, gateZ], [0.22, 0.22, 0.22], null, p.gateC);
+
+      const glowMb = new GLX.MeshBuilder();
+      glowMb.put(GEO.disc(40), [0, 0, 0], [1, 1, 1], null, function (i, x, y) {
+        const d = Math.min(1, Math.hypot(x, y));
+        const t = Math.pow(1 - d, 1.6);
+        return [1, 0.82 + 0.18 * t, 0.62 + 0.34 * t, 0.12 + 0.55 * t];
+      });
+      const discNode = N.create(glowMb.build(gl), p.gateA, { shader: 'unlit', blend: 'additive', alpha: 0.18, castShadow: false, name: 'biomePortalDisc' });
+      discNode.pos = [gateX, gateY, gateZ];
+      discNode.scale = [2.9, 2.9, 2.9];
+      this.roots.push(discNode);
+      const auraNode = N.create(U.ring, p.gateA, { shader: 'unlit', blend: 'additive', alpha: 0.12, castShadow: false });
+      auraNode.pos = [gateX, gateY, gateZ];
+      auraNode.scale = [3.6, 3.6, 3.6];
+      this.roots.push(auraNode);
+
+      const swirl = N.create(null, null, { name: 'portalSwirl' });
+      swirl.pos = [gateX, gateY, gateZ + 0.16];
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4;
+        N.part(swirl, U.sphereLow, k % 2 ? p.gateB : p.gateC,
+          [Math.cos(a) * 2.05, Math.sin(a) * 2.05, k % 2 ? 0.08 : -0.08],
+          [0.16, 0.16, 0.16], null, { shader: 'unlit', blend: 'additive', alpha: 0.9, castShadow: false });
+      }
+      for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2 + 0.5;
+        N.part(swirl, U.sphereLow, p.gateC, [Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0.02],
+          [0.1, 0.1, 0.1], null, { shader: 'unlit', blend: 'additive', alpha: 0.85, castShadow: false });
+      }
+      this.roots.push(swirl);
+
+      this.portal = {
+        x: gateX, y: gateY, z: gateZ, disc: discNode, aura: auraNode, swirl: swirl, open: false,
+        triggerX: gateX, triggerZ: gateZ + 1.0, triggerR: 2.0, groundY: G.y
+      };
+      this.setPortalOpen(false);
+
+      this.checkpoints = [
+        { x: 0, y: BASE_Y, z: 10, respawn: [0, BASE_Y, 10], yaw: Math.PI, active: true, flagIndex: 0 },
+        { x: G.x, y: G.y, z: G.z + 4.6, respawn: [G.x, G.y, G.z + 4.6], yaw: Math.PI, active: false, flagIndex: 1 },
+        { x: AR.x, y: AR.y, z: AR.z + 9.5, respawn: [AR.x, AR.y, AR.z + 9.5], yaw: Math.PI, active: false, flagIndex: 2 }
+      ];
+
+      // ------------------------------------------------------------------
+      // ОФОРМЛЕНИЕ ГЛАВНОГО УРОВНЯ (скины биомов)
+      // ------------------------------------------------------------------
+      if (spec.id === 'ad') {
+        const lava = [[7.6, -1.8, 1.7], [-7.2, -6.4, 1.3], [8.8, 8.0, 1.2]];
+        for (let i = 0; i < lava.length; i++) {
+          main.put(GEO.cylinder(20, 1, 1, true), [lava[i][0], A.y + 0.035, lava[i][1]], [lava[i][2], 0.035, lava[i][2] * 0.78], [0, i, 0], [1.0, 0.42, 0.1]);
+          addGlow(lava[i][0], A.y + 0.5, lava[i][1], [1.0, 0.45, 0.12], [lava[i][2] * 0.75, 0.45, lava[i][2] * 0.65], 0.32, 2.3, i);
+        }
+        const spires = [[-9.6, 4.6, 3.2], [9.4, 1.2, 2.6], [-5.0, -8.0, 2.2]];
+        for (let i = 0; i < spires.length; i++) {
+          main.put(GEO.cylinder(10, 0.2, 0.5, true), [spires[i][0], A.y + spires[i][2] / 2, spires[i][1]], [1, spires[i][2], 1], null, vary(p.rock, 0.85));
+          addGlow(spires[i][0], A.y + spires[i][2] + 0.25, spires[i][1], p.glowA, [0.75, 0.95, 0.75], 0.5, 2.0, i * 0.8);
+        }
+        for (let s = -1; s <= 1; s += 2) {
+          const gx = G.x + s * 6.2, gz = G.z + 0.8;
+          main.put(GEO.cylinder(10, 0.2, 0.48, true), [gx, G.y + 1.4, gz], [1, 2.8, 1], null, vary(p.rock, 0.85));
+          addGlow(gx, G.y + 2.95, gz, p.glowA, [0.7, 0.9, 0.7], 0.5, 2.1, s);
+        }
+        for (let i = 0; i < steps.length; i++) addGlow(steps[i].x, steps[i].y + 0.5, steps[i].z, p.glowA, 0.42, 0.35, 2.0, i * 0.7);
+      } else if (spec.id === 'god') {
+        const addGoldColumn = (x, y0, z, h) => {
+          main.put(GEO.cylinder(14, 0.4, 0.56, true), [x, y0 + h / 2, z], [1, h, 1], null, p.top);
+          main.put(GEO.cylinder(14, 0.62, 0.7, true), [x, y0 + 0.18, z], [1, 0.36, 1], null, p.accentA);
+          main.put(GEO.cylinder(14, 0.58, 0.44, true), [x, y0 + h + 0.12, z], [1, 0.24, 1], null, p.accentA);
+          addGlow(x, y0 + h + 0.5, z, p.glowA, [0.5, 0.72, 0.5], 0.42, 1.7, x * 0.4 + z * 0.2);
+        };
+        addGoldColumn(A.x - 8.8, A.y, A.z + 3.2, 3.0);
+        addGoldColumn(A.x + 8.6, A.y, A.z - 8.0, 2.6);
+        addGoldColumn(G.x - 6.3, G.y, G.z + 1.0, 3.4);
+        addGoldColumn(G.x + 6.3, G.y, G.z + 1.0, 3.4);
+        for (let i = 0; i < steps.length; i++) addGlow(steps[i].x, steps[i].y + 0.55, steps[i].z, p.glowA, 0.36, 0.32, 1.8, i * 0.8);
+        addGlow(G.x, G.y + 6.4, G.z - 2.0, p.accentA, [1.7, 1.7, 1.7], 0.2, 0.9, 0.3, U.torusThin, [Math.PI / 2, 0, 0]);
+      } else if (spec.id === 'plane') {
+        // маяк и диспетчерская вышка
+        main.put(GEO.cylinder(12, 0.12, 0.2, true), [A.x - 8.4, A.y + 1.3, A.z + 3.0], [1, 2.6, 1], null, p.side);
+        main.put(GEO.box(), [A.x - 8.4, A.y + 2.65, A.z + 3.0], [0.7, 0.25, 0.7], null, p.pathA);
+        addGlow(A.x - 8.4, A.y + 2.95, A.z + 3.0, [1.0, 0.4, 0.25], 0.45, 0.45, 3.0, 0.6);
+        main.put(GEO.cylinder(12, 0.9, 1.2, true), [G.x + 5.7, G.y + 1.3, G.z - 0.2], [1, 2.6, 1], null, p.side);
+        main.put(GEO.box(), [G.x + 5.7, G.y + 2.85, G.z - 0.2], [2.4, 0.35, 2.4], null, p.pathB);
+        main.put(GEO.cylinder(16, 1.6, 0.9, true), [G.x + 5.7, G.y + 3.4, G.z - 0.2], [1, 0.8, 1], null, p.top);
+        addGlow(G.x + 5.7, G.y + 3.95, G.z - 0.2, [0.5, 0.85, 1.0], 0.5, 0.4, 2.0, 1.4);
+        for (let i = 0; i < steps.length; i++) addGlow(steps[i].x, steps[i].y + 0.5, steps[i].z, p.glowB, 0.34, 0.35, 2.0, i * 0.6);
+      } else if (spec.id === 'ship') {
+        // бочки и ящики на палубе
+        const barrels = [[-8.8, 5.4], [8.4, -4.8], [-7.8, -6.6], [7.4, 9.2]];
+        for (let i = 0; i < barrels.length; i++) {
+          const bx = barrels[i][0], bz = barrels[i][1];
+          main.put(GEO.cylinder(16, 0.55, 0.62, true), [bx, A.y + 0.55, bz], [0.8, 1.1, 0.8], [0, i, 0], vary(p.side, 1.15));
+          main.put(GEO.torus(0.6, 0.07, 20, 6), [bx, A.y + 0.32, bz], [1, 1, 1], [Math.PI / 2, 0, 0], p.accentA);
+          main.put(GEO.torus(0.6, 0.07, 20, 6), [bx, A.y + 0.82, bz], [1, 1, 1], [Math.PI / 2, 0, 0], p.accentA);
+        }
+        main.put(GEO.box(), [G.x - 6.2, G.y + 0.4, G.z + 2.2], [1.2, 0.8, 1.1], [0, 0.3, 0], p.side);
+        main.put(GEO.box(), [G.x - 5.0, G.y + 0.3, G.z + 3.4], [0.9, 0.6, 0.9], [0, -0.2, 0], vary(p.side, 1.25));
+        // маленький флагшток у врат
+        main.put(GEO.cylinder(10, 0.08, 0.13, true), [G.x + 5.9, G.y + 1.6, G.z + 1.4], [1, 3.2, 1], null, p.side);
+        main.put(GEO.box(), [G.x + 5.9, G.y + 2.85, G.z + 1.05], [0.06, 0.7, 0.95], [0, 0, 0], p.accentA);
+        addGlow(G.x + 5.9, G.y + 3.35, G.z + 1.4, p.glowA, 0.35, 0.4, 1.9, 2.2);
+      }
+
+      // ------------------------------------------------------------------
+      // АРЕНА БОССА
+      // ------------------------------------------------------------------
+      addIsland(AR.x, AR.y, AR.z, AR.r, 8);
+      this.disc(AR.x, AR.z, AR.r - 0.25, AR.y, 'Arena');
+      const bossCircleX = AR.x, bossCircleZ = AR.z - 1.2;
+      for (let i = 0; i < 7; i++) {
+        main.put(GEO.cylinder(14, 1, 1, true), [AR.x + Math.sin(i * 1.4) * 0.35, AR.y + 0.02, AR.z + 8.9 - i * 2.25],
+          [0.7 - 0.03 * (i % 2), 0.05, (0.7 - 0.03 * (i % 2)) * 0.86], [0, i * 0.7, 0], i % 2 ? p.pathA : p.pathB);
+      }
+      main.put(GEO.cylinder(36, 1, 1, true), [bossCircleX, AR.y + 0.025, bossCircleZ], [5.4, 0.05, 5.4], null, vary(p.top, 0.62));
+      main.put(GEO.torus(4.4, 0.10, 64, 8), [bossCircleX, AR.y + 0.065, bossCircleZ], [1, 1, 1], [Math.PI / 2, 0, 0], p.runeA);
+      main.put(GEO.torus(2.7, 0.07, 48, 8), [bossCircleX, AR.y + 0.065, bossCircleZ], [1, 1, 1], [Math.PI / 2, 0, 0], p.runeB);
+      main.put(GEO.torus(1.2, 0.06, 36, 8), [bossCircleX, AR.y + 0.065, bossCircleZ], [1, 1, 1], [Math.PI / 2, 0, 0], p.runeC);
+
+      for (let s = -1; s <= 1; s += 2) {
+        const px = AR.x + s * 3.1, pz = AR.z + 9.3;
+        main.put(GEO.cylinder(12, 0.5, 0.78, true), [px, AR.y + 1.5, pz], [1, 3.0, 1], null, p.side);
+        main.put(GEO.cylinder(12, 0.72, 0.9, true), [px, AR.y + 0.15, pz], [1, 0.3, 1], null, vary(p.side, 0.8));
+        main.put(GEO.sphere(12, 9), [px, AR.y + 3.18, pz], [0.34, 0.34, 0.34], null, p.gateB);
+        addGlow(px, AR.y + 3.18, pz + 0.35, p.gateB, 0.55, 0.35, 1.8, s);
+      }
+
+      const crystalAngles = [0.15, 0.95, 2.25, 3.0, 3.7, 4.45, 5.35];
+      const crystalGlows = [];
+      for (let i = 0; i < crystalAngles.length; i++) {
+        const a = crystalAngles[i], rr = 9.9;
+        const cx = AR.x + Math.cos(a) * rr, cz = AR.z + Math.sin(a) * rr;
+        const col = i % 2 ? p.crystalA : p.crystalB;
+        main.put(rockGeo, [cx, AR.y + 0.28, cz], [0.95, 0.62, 0.95], [0.2, i * 0.9, 0.1], vary(p.rock, 0.9));
+        for (let k = 0; k < 3; k++) {
+          const h = 1.2 + k * 0.55;
+          main.put(GEO.cylinder(6, 0.04, 0.26, true),
+            [cx + (k - 1) * 0.26, AR.y + 0.55 + h * 0.5, cz + (k % 2 ? 0.18 : -0.16)],
+            [1.0, h, 1.0], [(k - 1) * 0.24, i * 0.7 + k, (k - 1) * 0.2], col);
+        }
+        const glow = N.create(U.sphereLow, p.crystalGlow, { shader: 'unlit', blend: 'additive', alpha: 0.34, castShadow: false });
+        glow.pos = [cx, AR.y + 1.7 + (i % 3) * 0.25, cz];
+        glow.scale = [1.15, 1.15, 1.15];
+        this.roots.push(glow);
+        crystalGlows.push({ node: glow, phase: i * 1.1 });
+      }
+      for (let i = 0; i < 7; i++) {
+        const a = i * 0.9 + 0.55, rr = 8.2 + (i % 2) * 0.6;
+        addRock(AR.x + Math.cos(a) * rr, AR.y, AR.z + Math.sin(a) * rr, 0.45 + 0.18 * (i % 3), vary(p.rock, 0.95));
+      }
+
+      // подставки и клетки с медвежатами
+      const cageDefs = [
+        { x: AR.x - 6.4, z: AR.z - 3.0 },
+        { x: AR.x + 6.4, z: AR.z - 3.0 },
+        { x: AR.x, z: AR.z - 7.2 }
+      ];
+      for (let i = 0; i < cageDefs.length; i++) {
+        const c = cageDefs[i];
+        main.put(GEO.cylinder(20, 1.0, 1.1, true), [c.x, AR.y + 0.10, c.z], [1.25, 0.20, 1.25], null, p.ped);
+        main.put(GEO.cylinder(20, 1.0, 1.0, true), [c.x, AR.y + 0.21, c.z], [1.05, 0.06, 1.05], null, p.pedTop);
+        main.put(GEO.torus(1.06, 0.08, 48, 8), [c.x, AR.y + 0.245, c.z], [1, 1, 1], [Math.PI / 2, 0, 0], p.gateB);
+      }
+      const cagePalette = Object.assign({}, CUB_BASE, {
+        scarf: B.cubScarf || [0.98, 0.82, 0.4],
+        scarfStripe: [1, 1, 1]
+      });
+      const cages = [];
+      for (let i = 0; i < cageDefs.length; i++) {
+        const c = cageDefs[i];
+        const cY = AR.y + 0.24;
+        const dxc = AR.x - c.x, dzc = (AR.z - 1.2) - c.z;
+        const dl = Math.hypot(dxc, dzc) || 1;
+        const yaw = Math.atan2(dxc, dzc);
+        const bars = N.create(null, null, { name: 'cage' + i });
+        bars.pos = [c.x, cY, c.z];
+        bars.rot[1] = yaw;
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4;
+          N.part(bars, U.cylinder, p.bar, [Math.cos(a) * 0.82, 1.25, Math.sin(a) * 0.82], [0.045, 2.5, 0.045], null, { specular: 0.3, shininess: 26 });
+        }
+        N.part(bars, U.torusThin, p.bar, [0, 2.5, 0], [0.82, 0.82, 0.82], [Math.PI / 2, 0, 0], { specular: 0.3, shininess: 26 });
+        N.part(bars, U.torusThin, p.bar, [0, 0.06, 0], [0.82, 0.82, 0.82], [Math.PI / 2, 0, 0], { specular: 0.3, shininess: 26 });
+        N.part(bars, U.sphere, [1.0, 0.80, 0.32], [0, 1.3, 0.87], [0.22, 0.28, 0.12], null, { specular: 0.6, shininess: 40, emissive: [0.18, 0.12, 0.03] });
+        N.part(bars, U.box, [1.0, 0.80, 0.32], [0, 1.3, 0.88], [0.17, 0.22, 0.11], null, { specular: 0.6, shininess: 40 });
+        N.part(bars, U.box, [0.16, 0.12, 0.10], [0, 1.27, 0.945], [0.07, 0.12, 0.04], null, { castShadow: false });
+        this.roots.push(bars);
+
+        const cub = new global.Bear(U, cagePalette);
+        cub.root.scale = [0.46, 0.46, 0.46];
+        cub.root.pos = [c.x, cY, c.z];
+        cub.root.rot[1] = yaw;
+        this.roots.push(cub.root);
+        const freed = [c.x + dxc / dl * 2.6, AR.y, c.z + dzc / dl * 2.6];
+        cages.push({ bars: bars, cub: cub, start: [c.x, cY, c.z], freed: freed, yaw: yaw, freedYaw: yaw, freedFlag: false, freeT: 0, index: i });
+      }
+
+      // босс
+      const bossBear = new global.Bear(U, B.palette);
+      bossBear.root.scale = [1.95, 1.95, 1.95];
+      bossBear.root.pos = [AR.x, AR.y, AR.z - 1.2];
+      bossBear.root.rot[1] = Math.PI;
+      bossBear.root.visible = false;
+      for (let i = 0; i < bossBear.eyes.length; i++) bossBear.eyes[i].emissive = [B.eyes[0], B.eyes[1], B.eyes[2]];
+      const crown = N.create(null, null, { name: 'bossCrown' });
+      crown.pos = [0, 0.50, -0.02];
+      N.part(crown, U.torus, B.crown, [0, 0, 0], [0.36, 0.36, 0.46], [Math.PI / 2, 0, 0], { specular: 0.6, shininess: 40, emissive: B.crownGlow });
+      for (let k = 0; k < 5; k++) {
+        const a = k * Math.PI * 2 / 5 + 0.3;
+        N.part(crown, U.cone, B.crown, [Math.cos(a) * 0.31, 0.25, Math.sin(a) * 0.31], [0.14, 0.44, 0.14], null, { specular: 0.6, shininess: 40, emissive: B.crownGlow });
+      }
+      N.part(crown, U.sphere, B.gem, [0, 0.06, 0.37], [0.10, 0.10, 0.07], null, { specular: 0.7, shininess: 50, emissive: B.gemGlow });
+      N.add(bossBear.headGrp, crown);
+      this.roots.push(bossBear.root);
+
+      const weakRoot = N.create(null, null, { name: 'bossWeak' });
+      weakRoot.pos = [AR.x, AR.y + 5.2, AR.z - 1.2];
+      weakRoot.visible = false;
+      const weakCore = N.part(weakRoot, U.sphere, B.weakA, [0, 0, 0], [0.44, 0.44, 0.44], null, {
+        emissive: B.weakGlow, specular: 0.7, shininess: 50, castShadow: false
+      });
+      const weakRing1 = N.part(weakRoot, U.ring, B.weakA, [0, 0, 0], [1.25, 1.25, 1.25], [0, 0, 0], {
+        shader: 'unlit', blend: 'additive', alpha: 0.9, castShadow: false
+      });
+      const weakRing2 = N.part(weakRoot, U.ring, B.weakB, [0, 0, 0], [0.78, 0.78, 0.78], [0, 0, 0], {
+        shader: 'unlit', blend: 'additive', alpha: 0.65, castShadow: false
+      });
+      this.roots.push(weakRoot);
+
+      const shockNodes = [], orbNodes = [], warnNodes = [];
+      for (let i = 0; i < 3; i++) {
+        const n = N.create(U.torusThin, fx.shock, { shader: 'unlit', blend: 'additive', alpha: 0.7, castShadow: false });
+        n.visible = false; n.busy = false; n.rot = [-Math.PI / 2, 0, 0];
+        this.roots.push(n); shockNodes.push(n);
+      }
+      for (let i = 0; i < 6; i++) {
+        const w = N.create(U.ring, fx.warn, { shader: 'unlit', blend: 'additive', alpha: 0.5, castShadow: false });
+        w.visible = false; w.busy = false; w.rot = [-Math.PI / 2, 0, 0]; w.scale = [1.5, 1.5, 1.5];
+        this.roots.push(w); warnNodes.push(w);
+        const o = N.create(U.sphereLow, fx.orb, { shader: 'unlit', blend: 'additive', alpha: 0.9, castShadow: false });
+        o.visible = false; o.busy = false; o.scale = [0.55, 0.55, 0.55];
+        this.roots.push(o); orbNodes.push(o);
+      }
+
+      // ---- дополнительные скины арены ----
+      if (spec.id === 'ad') {
+        const lava = [[-8.3, -0.8, 1.25], [8.4, -5.2, 1.2], [-4.9, -8.4, 1.0], [6.1, 4.8, 1.15]];
+        for (let i = 0; i < lava.length; i++) {
+          const lx = AR.x + lava[i][0], lz = AR.z + lava[i][1];
+          main.put(GEO.cylinder(20, 1, 1, true), [lx, AR.y + 0.036, lz], [lava[i][2], 0.035, lava[i][2] * 0.78], [0, i, 0], [1.0, 0.42, 0.1]);
+          addGlow(lx, AR.y + 0.5, lz, [1.0, 0.45, 0.12], [lava[i][2] * 0.78, 0.45, lava[i][2] * 0.62], 0.34, 2.3, i);
+        }
+        const spires = [[-9.7, 3.8, 2.6], [9.4, 1.8, 2.3], [3.3, -10.2, 2.1], [-7.6, -8.4, 2.4]];
+        for (let i = 0; i < spires.length; i++) {
+          const sx = AR.x + spires[i][0], sz = AR.z + spires[i][1];
+          main.put(GEO.cylinder(10, 0.2, 0.5, true), [sx, AR.y + spires[i][2] / 2, sz], [1, spires[i][2], 1], null, vary(p.rock, 0.85));
+          addGlow(sx, AR.y + spires[i][2] + 0.25, sz, p.glowA, [0.75, 0.95, 0.75], 0.5, 2.0, i * 0.8);
+        }
+      } else if (spec.id === 'god') {
+        const cols = [[0.55, 10.2, 4.6], [1.7, 10.2, 4.2], [3.35, 10.2, 4.5], [4.85, 10.2, 4.3]];
+        for (let i = 0; i < cols.length; i++) {
+          const a = cols[i][0], rr = cols[i][1], h = cols[i][2];
+          const cx = AR.x + Math.cos(a) * rr, cz = AR.z + Math.sin(a) * rr;
+          main.put(GEO.cylinder(14, 0.4, 0.56, true), [cx, AR.y + h / 2, cz], [1, h, 1], null, p.top);
+          main.put(GEO.cylinder(14, 0.62, 0.7, true), [cx, AR.y + 0.18, cz], [1, 0.36, 1], null, p.accentA);
+          main.put(GEO.cylinder(14, 0.58, 0.44, true), [cx, AR.y + h + 0.12, cz], [1, 0.24, 1], null, p.accentA);
+          addGlow(cx, AR.y + h + 0.52, cz, p.glowA, [0.55, 0.8, 0.55], 0.42, 1.7, i);
+        }
+        addGlow(AR.x, AR.y + 10.5, AR.z - 1.2, p.accentA, [3.6, 3.6, 3.6], 0.14, 0.9, 0.2, U.torusThin, [Math.PI / 2, 0, 0]);
+        addGlow(AR.x, AR.y + 8.9, AR.z - 1.2, p.glowB, [2.6, 2.6, 2.6], 0.11, 0.7, 1.1, U.torusThin, [Math.PI / 2, 0, 0]);
+        addGlow(AR.x - 7.0, AR.y + 5.0, AR.z - 8.8, p.glowA, [0.45, 9.0, 0.45], 0.07, 0.8, 0.4, U.cylinder);
+        addGlow(AR.x + 7.0, AR.y + 5.0, AR.z - 8.8, p.glowB, [0.45, 9.0, 0.45], 0.07, 0.8, 1.7, U.cylinder);
+      } else if (spec.id === 'plane') {
+        // фюзеляж под палубой
+        main.put(GEO.cylinder(20, 0.55, 0.85, true), [AR.x, AR.y - 2.5, AR.z - 0.3], [2.8, 22, 2.8], [Math.PI / 2, 0, 0], p.side);
+        main.put(GEO.sphere(16, 10), [AR.x, AR.y - 1.1, AR.z + 9.0], [1.15, 0.45, 1.5], null, [0.22, 0.45, 0.65]);
+        // крылья
+        for (let s = -1; s <= 1; s += 2) {
+          main.put(GEO.box(), [AR.x + s * 16, AR.y - 1.35, AR.z - 1.3], [10.5, 0.55, 4.8], [0, 0, s * 0.05], p.top);
+          main.put(GEO.box(), [AR.x + s * 16.2, AR.y - 1.32, AR.z - 1.3], [10.7, 0.16, 1.2], [0, 0, s * 0.05], p.accentB);
+          main.put(GEO.box(), [AR.x + s * 21.3, AR.y - 1.18, AR.z - 1.3], [0.8, 0.7, 4.9], [0, 0, s * 0.05], p.accentA);
+          // двигатели и винты
+          main.put(GEO.cylinder(16, 0.62, 0.72, true), [AR.x + s * 15.2, AR.y - 1.7, AR.z + 1.9], [2.2, 4.2, 2.2], [Math.PI / 2, 0, 0], p.side);
+          main.put(GEO.sphere(12, 8), [AR.x + s * 15.2, AR.y - 1.7, AR.z + 4.08], [0.9, 0.9, 0.5], null, p.accentA);
+          const prop = N.create(null, null, { name: 'propeller' });
+          prop.pos = [AR.x + s * 15.2, AR.y - 1.7, AR.z + 4.3];
+          N.part(prop, U.sphere, [0.85, 0.86, 0.9], [0, 0, 0], [0.3, 0.3, 0.45], null, { specular: 0.5 });
+          for (let k = 0; k < 3; k++) {
+            N.part(prop, U.box, [0.9, 0.92, 0.95], [0, 0, 0], [0.18, 2.0, 0.08], [0, 0, k * 2.094 + s * 0.4], { specular: 0.4 });
+          }
+          this.roots.push(prop);
+          this.spinners.push({ node: prop, axis: 'z', speed: s * 14 });
+        }
+        // хвост
+        main.put(GEO.box(), [AR.x, AR.y - 1.2, AR.z - 11.9], [7.0, 0.4, 2.4], null, p.top);
+        main.put(GEO.box(), [AR.x, AR.y + 1.7, AR.z - 12.3], [0.55, 5.6, 2.6], [0, 0, 0], p.accentA);
+        main.put(GEO.box(), [AR.x, AR.y + 3.2, AR.z - 12.3], [0.62, 1.2, 2.7], [0, 0, 0], p.accentB);
+      } else if (spec.id === 'ship') {
+        // доски палубы арены
+        for (let i = 0; i < 9; i++) {
+          const zz = AR.z - 8.5 + i * 2.15;
+          const rel = zz - AR.z;
+          const half = Math.sqrt(Math.max(0, AR.r * AR.r - rel * rel));
+          const chord = half * 2 - 3.0;
+          if (chord < 1.5) continue;
+          main.put(GEO.box(), [AR.x, AR.y + 0.03, zz], [chord, 0.02, 0.15], null, i % 2 ? p.pathA : p.pathB);
+        }
+        main.put(GEO.torus(10.4, 0.28, 48, 8), [AR.x, AR.y - 0.55, AR.z], [1, 1, 1], [Math.PI / 2, 0, 0], p.side);
+        // леера
+        for (let k = 0; k < 18; k++) {
+          const a = k * Math.PI * 2 / 18;
+          if (Math.sin(a) > 0.65) continue;
+          const rx = AR.x + Math.cos(a) * 10.3, rz = AR.z + Math.sin(a) * 10.3;
+          main.put(GEO.cylinder(8, 0.08, 0.11, true), [rx, AR.y + 0.45, rz], [1, 0.9, 1], null, vary(p.side, 1.15));
+          main.put(GEO.sphere(8, 6), [rx, AR.y + 0.95, rz], [0.11, 0.11, 0.11], null, p.accentA);
+        }
+        // мачта и парус (сзади слева)
+        const mastX = AR.x - 7.6, mastZ = AR.z - 7.8;
+        main.put(GEO.cylinder(12, 0.18, 0.28, true), [mastX, AR.y + 4.6, mastZ], [1, 9.2, 1], null, vary(p.side, 1.2));
+        main.put(GEO.torus(0.65, 0.09, 20, 6), [mastX, AR.y + 8.3, mastZ], [1, 1, 1], [Math.PI / 2, 0, 0], p.accentA);
+        main.put(GEO.box(), [mastX, AR.y + 6.4, mastZ], [4.5, 3.4, 0.12], [0, 0.08, 0], [0.82, 0.78, 0.65]);
+        main.put(GEO.box(), [mastX, AR.y + 6.4, mastZ], [4.55, 0.42, 0.13], [0, 0.08, 0], p.accentB);
+        main.put(GEO.box(), [mastX, AR.y + 7.5, mastZ], [3.4, 0.22, 0.13], [0, 0.08, 0], p.side);
+        // носовой бушприт
+        main.put(GEO.box(), [AR.x, AR.y + 0.37, AR.z + 12.1], [0.28, 0.28, 4.6], [0.18, 0, 0], p.side);
+        // фонари
+        const lamps = [[-8.3, 5.8], [8.3, 5.8], [-8.3, -5.5], [8.3, -5.5]];
+        for (let i = 0; i < lamps.length; i++) {
+          addGlow(AR.x + lamps[i][0], AR.y + 0.95, AR.z + lamps[i][1], [1.0, 0.82, 0.45], 0.36, 0.4, 1.7, i * 0.9);
+        }
+      }
+
+      this.arena = {
+        x: AR.x, y: AR.y, z: AR.z, r: AR.r,
+        spawn: [AR.x, AR.y, AR.z + 9.5],
+        home: [AR.x, AR.y, AR.z - 1.2],
+        boss: {
+          root: bossBear.root, bear: bossBear, baseScale: 1.95,
+          weak: { root: weakRoot, core: weakCore, ringA: weakRing1, ringB: weakRing2 }
+        },
+        cages: cages,
+        shockNodes: shockNodes, orbNodes: orbNodes, warnNodes: warnNodes,
+        crystalGlows: crystalGlows,
+        fx: { shock: fx.shock, warn: fx.warn, orb: fx.orb, hit: fx.hit || [1, 1, 1] }
+      };
+
+      // ------------------------------------------------------------------
+      // ДАЛЬНИЕ ОСТРОВА И ОБЛАКА
+      // ------------------------------------------------------------------
+      const far = [
+        { x: 28, y: 6, z: -18, r: 5.2, depth: 4.2 },
+        { x: -27, y: 11, z: -34, r: 4.6, depth: 4 },
+        { x: 25, y: 3, z: -66, r: 6, depth: 5 },
+        { x: -25, y: 16, z: -88, r: 5, depth: 4.4 }
+      ];
+      for (let i = 0; i < far.length; i++) {
+        const f = far[i];
+        addIsland(f.x, f.y, f.z, f.r, f.depth);
+        if (spec.id === 'god') addTree(f.x, f.y, f.z, { h: 3.0, tr: 0.34, cr: 1.45, seed: i });
+        else if (spec.id === 'ad') addGlow(f.x, f.y + 0.75, f.z, p.glowA, 0.9, 0.38, 1.8, i);
+        else if (spec.id === 'ship' && i === 2) {
+          main.put(GEO.cylinder(12, 0.5, 0.8, true), [f.x, f.y + 1.8, f.z], [1, 3.6, 1], null, [0.9, 0.88, 0.82]);
+          main.put(GEO.cylinder(12, 0.5, 0.6, true), [f.x, f.y + 3.9, f.z], [1, 0.6, 1], null, p.accentA);
+          addGlow(f.x, f.y + 4.4, f.z, [1.0, 0.85, 0.5], 0.8, 0.35, 1.5, i);
+        } else if (spec.id === 'plane') addCloud(f.x, f.y - 1.2, f.z, 3.4, i);
+      }
+      const clouds = [
+        [26, 9, -8, 4.8], [-25, 14, -24, 4.2], [22, 22, -48, 5], [34, 27, -86, 5.8],
+        [-30, 20, -72, 4.8], [-17, 27, -108, 5], [38, 13, -66, 4.8], [9, 30, -128, 6.2], [-9, 19, -96, 4.2]
+      ];
+      for (let i = 0; i < clouds.length; i++) {
+        const c = clouds[i];
+        addCloud(c[0], c[1], c[2], c[3], i);
+      }
+
+      const mainMesh = main.build(gl);
+      const softMesh = soft.build(gl);
+      this.staticMeshes = [
+        { mesh: mainMesh, tint: [1, 1, 1], castShadow: true },
+        { mesh: softMesh, tint: [1, 1, 1], castShadow: false }
+      ];
+      this.meshStats = { mainTris: Math.round(main.triangleCount), softTris: Math.round(soft.triangleCount) };
+    }
+
+    /* ==================== платформы и служебные методы ==================== */
+    disc(x, z, r, y, name) {
+      const pl = { type: 'disc', x: x, z: z, r: r, y: y, prevX: x, prevY: y, prevZ: z, name: name || '' };
+      this.platforms.push(pl);
+      return pl;
+    }
+
+    setCheckpointVisual(index, active) {
+      // у новых биомов чекпоинты без флажков — визуал не требуется
+    }
+
+    setPortalOpen(open) {
+      const p = this.portal;
+      if (!p) return;
+      p.open = !!open;
+      const pal = this.palette;
+      const closed = pal.gateA, opened = pal.gateB;
+      const tint = open ? opened : closed;
+      p.disc.tint = [tint[0], tint[1], tint[2]];
+      p.aura.tint = [tint[0], tint[1], tint[2]];
+      p.disc.alpha = open ? 0.42 : 0.18;
+      p.aura.alpha = open ? 0.34 : 0.12;
+      for (let i = 0; i < p.swirl.children.length; i++) {
+        p.swirl.children[i].alpha = open ? 0.92 : 0.42;
+      }
+    }
+
+    resetArena() {
+      const A = this.arena;
+      if (!A) return;
+      for (let i = 0; i < A.cages.length; i++) {
+        const c = A.cages[i];
+        c.freedFlag = false;
+        c.freeT = 0;
+        c.bars.visible = true;
+        c.cub.root.visible = true;
+        c.cub.root.pos[0] = c.start[0]; c.cub.root.pos[1] = c.start[1]; c.cub.root.pos[2] = c.start[2];
+        c.cub.root.rot[1] = c.yaw;
+      }
+      const root = A.boss.root;
+      root.visible = false;
+      root.pos[0] = A.home[0]; root.pos[1] = A.home[1]; root.pos[2] = A.home[2];
+      root.rot[0] = 0; root.rot[1] = Math.PI; root.rot[2] = 0;
+      root.scale[0] = A.boss.baseScale; root.scale[1] = A.boss.baseScale; root.scale[2] = A.boss.baseScale;
+      A.boss.weak.root.visible = false;
+      for (let i = 0; i < A.shockNodes.length; i++) { A.shockNodes[i].visible = false; A.shockNodes[i].busy = false; }
+      for (let i = 0; i < A.orbNodes.length; i++) { A.orbNodes[i].visible = false; A.orbNodes[i].busy = false; }
+      for (let i = 0; i < A.warnNodes.length; i++) { A.warnNodes[i].visible = false; A.warnNodes[i].busy = false; }
+    }
+
+    freeCage(index) {
+      const A = this.arena;
+      if (!A || !A.cages[index]) return null;
+      const c = A.cages[index];
+      c.freedFlag = true;
+      c.freeT = 0;
+      c.bars.visible = false;
+      return c;
+    }
+
+    /* ==================== анимация ==================== */
+    update(t, dt) {
+      this.time = t;
+      // звёзды
+      for (let i = 0; i < this.coins.length; i++) {
+        const c = this.coins[i];
+        if (c.collected) continue;
+        c.root.pos[1] = c.base[1] + Math.sin(t * 1.7 + c.phase) * 0.14;
+        c.star.rot[1] += dt * 2.0;
+        c.star.rot[2] = Math.sin(t * 1.3 + c.phase) * 0.12;
+        const pulse = 0.78 + Math.sin(t * 2.4 + c.phase) * 0.08;
+        c.glow.scale[0] = pulse; c.glow.scale[1] = pulse; c.glow.scale[2] = pulse;
+        c.glow.alpha = 0.20 + 0.09 * Math.sin(t * 2.4 + c.phase);
+        c.glow.visible = true;
+      }
+      // портал
+      const p = this.portal;
+      if (p) {
+        const pulse = 1 + Math.sin(t * 2.2) * 0.035;
+        p.disc.scale[0] = 2.9 * pulse; p.disc.scale[1] = 2.9 * pulse; p.disc.scale[2] = 2.9 * pulse;
+        p.aura.scale[0] = 3.6 + 0.12 * Math.sin(t * 1.7); p.aura.scale[1] = p.aura.scale[0]; p.aura.scale[2] = p.aura.scale[0];
+        p.aura.alpha = (p.open ? 0.34 : 0.12) + 0.06 * Math.sin(t * 2.9);
+        p.disc.alpha = (p.open ? 0.42 : 0.18) + 0.05 * Math.sin(t * 3.1);
+        p.swirl.rot[2] -= dt * (p.open ? 0.85 : 0.35);
+        const sw = 1 + 0.035 * Math.sin(t * 2.4);
+        p.swirl.scale[0] = sw; p.swirl.scale[1] = sw; p.swirl.scale[2] = sw;
+      }
+      // огни и гало
+      for (let i = 0; i < this.glows.length; i++) {
+        const g = this.glows[i];
+        const k = 0.85 + 0.15 * Math.sin(t * g.speed + g.phase);
+        g.node.scale[0] = g.base[0] * k;
+        g.node.scale[1] = g.base[1] * k;
+        g.node.scale[2] = g.base[2] * k;
+        g.node.alpha = g.alpha * (0.7 + 0.3 * Math.sin(t * g.speed * 1.35 + g.phase * 1.7));
+      }
+      // винты и другие вращающиеся детали
+      for (let i = 0; i < this.spinners.length; i++) {
+        const s = this.spinners[i];
+        s.node.rot[s.axis === 'x' ? 0 : s.axis === 'y' ? 1 : 2] += dt * s.speed;
+      }
+      // арена
+      if (this.arena) {
+        const A = this.arena;
+        for (let i = 0; i < A.crystalGlows.length; i++) {
+          const cg = A.crystalGlows[i];
+          const k = 0.85 + Math.sin(t * 1.8 + cg.phase) * 0.15;
+          cg.node.scale[0] = 1.15 * k; cg.node.scale[1] = 1.15 * k; cg.node.scale[2] = 1.15 * k;
+          cg.node.alpha = 0.26 + 0.12 * Math.sin(t * 2.1 + cg.phase);
+        }
+        for (let i = 0; i < A.cages.length; i++) {
+          const c = A.cages[i];
+          const cub = c.cub;
+          if (!c.freedFlag) {
+            cub.root.pos[0] = c.start[0]; cub.root.pos[1] = c.start[1]; cub.root.pos[2] = c.start[2];
+            cub.root.rot[1] = c.yaw;
+            cub.update(dt, { speed: 0, grounded: true, vy: 0 });
+          } else if (c.freeT < 1) {
+            c.freeT = Math.min(1, c.freeT + dt / 0.85);
+            const e = U.easeOutCubic(c.freeT);
+            const arc = Math.sin(c.freeT * Math.PI) * 1.25;
+            cub.root.pos[0] = c.start[0] + (c.freed[0] - c.start[0]) * e;
+            cub.root.pos[1] = c.start[1] + (c.freed[1] - c.start[1]) * e + arc;
+            cub.root.pos[2] = c.start[2] + (c.freed[2] - c.start[2]) * e;
+            cub.root.rot[1] = U.dampAngle(cub.root.rot[1], c.freedYaw, 6, dt);
+            cub.update(dt, { speed: 2.6, grounded: false, vy: c.freeT < 0.5 ? 3.0 : -2.0 });
+          } else {
+            cub.root.pos[0] = c.freed[0]; cub.root.pos[1] = c.freed[1]; cub.root.pos[2] = c.freed[2];
+            cub.root.rot[1] = c.freedYaw;
+            cub.update(dt, { speed: 0, grounded: true, vy: 0 });
+          }
+        }
+        const weak = A.boss.weak.root;
+        if (weak.visible) {
+          weak.children[1].rot[2] += dt * 1.3;
+          weak.children[2].rot[2] -= dt * 1.9;
+          const p2 = 1 + 0.08 * Math.sin(t * 4.0);
+          weak.children[0].scale[0] = 0.44 * p2; weak.children[0].scale[1] = 0.44 * p2; weak.children[0].scale[2] = 0.44 * p2;
+        }
+      }
+    }
+  }
+
+  const BIOME_SPECS = {
+    /* ------------------------------------------------------------------ */
+    /* АД — лавовые острова, огненные врата, Огненный Король               */
+    /* ------------------------------------------------------------------ */
+    ad: {
+      id: 'ad', displayName: 'АД', bossName: 'Огненный Король', seed: 1701, requiredStars: 3,
+      pathStyle: 'stones',
+      palette: {
+        top: [0.26, 0.15, 0.14], side: [0.20, 0.10, 0.09], rock: [0.14, 0.09, 0.10],
+        pathA: [0.48, 0.18, 0.12], pathB: [0.34, 0.11, 0.08],
+        runeA: [1.0, 0.32, 0.10], runeB: [1.0, 0.62, 0.18], runeC: [1.0, 0.85, 0.35],
+        crystalA: [1.0, 0.42, 0.10], crystalB: [1.0, 0.80, 0.25], crystalGlow: [1.0, 0.5, 0.14],
+        gateA: [1.0, 0.35, 0.10], gateB: [1.0, 0.80, 0.30], gateC: [1.0, 0.55, 0.20],
+        cloudA: [0.40, 0.15, 0.11], cloudB: [0.24, 0.08, 0.06],
+        bar: [0.36, 0.28, 0.26], ped: [0.27, 0.16, 0.16], pedTop: [0.38, 0.22, 0.20],
+        accentA: [1.0, 0.5, 0.15], accentB: [0.6, 0.16, 0.08],
+        leafA: [0.28, 0.12, 0.09], leafB: [0.42, 0.2, 0.12],
+        glowA: [1.0, 0.45, 0.12], glowB: [1.0, 0.8, 0.3]
+      },
+      boss: {
+        palette: {
+          fur: [0.36, 0.12, 0.09], furDark: [0.22, 0.06, 0.05], belly: [0.72, 0.28, 0.10],
+          innerEar: [0.55, 0.18, 0.10], muzzle: [0.62, 0.24, 0.10], nose: [0.07, 0.03, 0.03],
+          eye: [1.0, 0.82, 0.25], blush: [0.55, 0.16, 0.08], scarf: [1.0, 0.32, 0.08],
+          scarfStripe: [1.0, 0.86, 0.32], paw: [0.16, 0.06, 0.04]
+        },
+        eyes: [0.95, 0.55, 0.08], crown: [1.0, 0.62, 0.22], crownGlow: [0.55, 0.25, 0.04],
+        gem: [1.0, 0.9, 0.35], gemGlow: [0.9, 0.6, 0.1], weakA: [1.0, 0.75, 0.3],
+        weakB: [1.0, 0.45, 0.15], weakGlow: [1.0, 0.55, 0.1], cubScarf: [1.0, 0.55, 0.2]
+      },
+      fx: { shock: [1.0, 0.42, 0.12], warn: [1.0, 0.28, 0.1], orb: [1.0, 0.55, 0.12], hit: [1.0, 0.85, 0.45] },
+      theme: {
+        env: { sunDir: SUN, sunColor: [0.95, 0.45, 0.22], skyAmbient: [0.34, 0.18, 0.16], groundAmbient: [0.22, 0.11, 0.08], fogColor: [0.30, 0.08, 0.04], fogNear: 90, fogFar: 300 },
+        sky: { top: [0.08, 0.015, 0.02], horizon: [0.62, 0.16, 0.06], bottom: [0.20, 0.04, 0.02], sun: [1.0, 0.5, 0.18], cloud: [0.42, 0.16, 0.10] },
+        sea: { visible: true, light: [1.0, 0.44, 0.12], shade: [0.4, 0.07, 0.02], fadeStart: 90, fadeEnd: 360 },
+        shadow: { center: [2, 5, -54], half: 72 }
+      },
+      banner: { kicker: 'Биом', title: 'АД', sub: 'Огненные острова и Врата Ада' },
+      gateName: 'Врата Ада', openHint: 'Врата Ада открыты!', objectiveClosed: 'Собери звёзды мёда и открой Врата Ада', objectiveOpen: 'Войди в сияние Врат Ада',
+      gateClosedHint: 'До Врат Ада: ещё %n звёзд', gateOpenToast: 'Врата Ада открылись! Иди к сиянию',
+      lockedToast: 'Врата Ада закрыты: не хватает %n звёзд мёда',
+      arenaTitle: 'ЛОГОВО ОГНЯ', arenaBannerSub: 'Победи Огненного Короля и спаси медвежат',
+      bossHint: 'Прыжок на сияние над короной — слабое место Огненного Короля!',
+      arenaObjective: 'Прыгай на сияние над короной и уворачивайся от огненных волн!',
+      retryToast: 'Огненный Король силён! Попробуй ещё раз — клетки снова заперты',
+      defeatToast: 'Огненный Король побеждён!',
+      checkpointNames: { 1: 'Врата Ада', 2: 'Логово Огня' },
+      finalTexts: { kicker: 'Биом «Ад» пройден', title: 'Медвежата спасены!', sub: 'Ты победил Огненного Короля и освободил медвежат из огненного плена.', incomplete: 'В Аду осталось ещё ' }
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* БОГ — золотые чертоги и Небесный Страж                              */
+    /* ------------------------------------------------------------------ */
+    god: {
+      id: 'god', displayName: 'БОГ', bossName: 'Небесный Страж', seed: 2202, requiredStars: 3,
+      pathStyle: 'stones',
+      trees: [[-8.6, 6.2, 3.8, 0.5, 2.0, 1.2], [8.2, -5.2, 3.2, 0.45, 1.8, 2.3], [-4.6, -7.6, 2.6, 0.36, 1.4, 0.5]],
+      palette: {
+        top: [0.92, 0.88, 0.78], side: [0.82, 0.76, 0.62], rock: [0.67, 0.65, 0.62],
+        pathA: [1.0, 0.86, 0.45], pathB: [0.98, 0.95, 0.85],
+        runeA: [1.0, 0.82, 0.32], runeB: [0.75, 0.88, 1.0], runeC: [1.0, 0.95, 0.8],
+        crystalA: [1.0, 0.85, 0.35], crystalB: [0.8, 0.93, 1.0], crystalGlow: [1.0, 0.9, 0.55],
+        gateA: [0.6, 0.82, 1.0], gateB: [1.0, 0.84, 0.35], gateC: [1.0, 0.97, 0.85],
+        cloudA: [1.0, 1.0, 1.0], cloudB: [0.86, 0.9, 0.98],
+        bar: [0.75, 0.68, 0.48], ped: [0.86, 0.82, 0.7], pedTop: [0.96, 0.9, 0.75],
+        accentA: [1.0, 0.84, 0.4], accentB: [0.8, 0.92, 1.0],
+        leafA: [0.88, 0.68, 0.3], leafB: [1.0, 0.92, 0.62],
+        glowA: [1.0, 0.88, 0.5], glowB: [0.8, 0.93, 1.0]
+      },
+      boss: {
+        palette: {
+          fur: [0.88, 0.85, 0.78], furDark: [0.7, 0.66, 0.56], belly: [1.0, 0.97, 0.88],
+          innerEar: [0.96, 0.82, 0.7], muzzle: [1.0, 0.96, 0.86], nose: [0.25, 0.22, 0.2],
+          eye: [0.35, 0.72, 1.0], blush: [1.0, 0.8, 0.7], scarf: [1.0, 0.82, 0.32],
+          scarfStripe: [1, 1, 1], paw: [0.5, 0.45, 0.35]
+        },
+        eyes: [0.25, 0.55, 0.95], crown: [1.0, 0.86, 0.38], crownGlow: [0.55, 0.36, 0.06],
+        gem: [0.5, 0.85, 1.0], gemGlow: [0.25, 0.6, 0.95], weakA: [1.0, 0.9, 0.55],
+        weakB: [0.65, 0.88, 1.0], weakGlow: [0.85, 0.65, 0.2], cubScarf: [1.0, 0.85, 0.4]
+      },
+      fx: { shock: [1.0, 0.86, 0.45], warn: [0.65, 0.85, 1.0], orb: [1.0, 0.95, 0.7], hit: [1, 1, 0.9] },
+      theme: {
+        env: { sunDir: SUN, sunColor: [1.0, 0.95, 0.8], skyAmbient: [0.55, 0.58, 0.72], groundAmbient: [0.42, 0.38, 0.30], fogColor: [0.93, 0.9, 0.84], fogNear: 160, fogFar: 460 },
+        sky: { top: [0.28, 0.53, 0.95], horizon: [1.0, 0.90, 0.70], bottom: [0.98, 0.92, 0.82], sun: [1.0, 0.90, 0.55], cloud: [1.0, 0.98, 0.9] },
+        sea: { visible: true, light: [1.0, 0.97, 0.88], shade: [0.90, 0.83, 0.70], fadeStart: 160, fadeEnd: 520 },
+        shadow: { center: [2, 5, -54], half: 72 }
+      },
+      banner: { kicker: 'Биом', title: 'БОГ', sub: 'Золотые чертоги и Небесные врата' },
+      gateName: 'Небесные врата', openHint: 'Небесные врата открыты!', objectiveClosed: 'Собери звёзды мёда и открой Небесные врата', objectiveOpen: 'Войди в сияние Небесных врат',
+      gateClosedHint: 'До Небесных врат: ещё %n звёзд', gateOpenToast: 'Небесные врата открылись! Иди к сиянию',
+      lockedToast: 'Небесные врата закрыты: не хватает %n звёзд мёда',
+      arenaTitle: 'ЧЕРТОГ СТРАЖА', arenaBannerSub: 'Победи Небесного Стража и спаси медвежат',
+      bossHint: 'Прыжок на сияние над короной — слабое место Небесного Стража!',
+      arenaObjective: 'Прыгай на сияние над короной и уворачивайся от ударов Стража!',
+      retryToast: 'Небесный Страж силён! Попробуй ещё раз — клетки снова заперты',
+      defeatToast: 'Небесный Страж побеждён!',
+      checkpointNames: { 1: 'Небесные врата', 2: 'Чертог Стража' },
+      finalTexts: { kicker: 'Биом «Бог» пройден', title: 'Медвежата спасены!', sub: 'Ты победил Небесного Стража и освободил медвежат в сияющих чертогах.', incomplete: 'В Небесах осталось ещё ' }
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* САМОЛЁТ — небо, взлётная полоса, летающая крепость Капитана Грозы    */
+    /* ------------------------------------------------------------------ */
+    plane: {
+      id: 'plane', displayName: 'САМОЛЁТ', bossName: 'Капитан Гроза', seed: 3303, requiredStars: 3,
+      pathStyle: 'runway',
+      palette: {
+        top: [0.46, 0.54, 0.64], side: [0.34, 0.42, 0.52], rock: [0.24, 0.30, 0.40],
+        pathA: [1.0, 0.82, 0.30], pathB: [0.95, 0.95, 0.98],
+        runeA: [0.35, 0.72, 1.0], runeB: [1.0, 0.55, 0.25], runeC: [0.95, 0.98, 1.0],
+        crystalA: [0.38, 0.76, 1.0], crystalB: [1.0, 0.55, 0.25], crystalGlow: [0.55, 0.85, 1.0],
+        gateA: [0.35, 0.72, 1.0], gateB: [1.0, 0.55, 0.25], gateC: [1.0, 0.96, 0.8],
+        cloudA: [1.0, 1.0, 1.0], cloudB: [0.84, 0.9, 0.99],
+        bar: [0.34, 0.38, 0.46], ped: [0.48, 0.53, 0.61], pedTop: [0.62, 0.68, 0.76],
+        accentA: [1.0, 0.55, 0.25], accentB: [0.35, 0.72, 1.0],
+        leafA: [0.4, 0.55, 0.7], leafB: [0.6, 0.75, 0.9],
+        glowA: [0.45, 0.8, 1.0], glowB: [1.0, 0.6, 0.3]
+      },
+      boss: {
+        palette: {
+          fur: [0.5, 0.42, 0.32], furDark: [0.34, 0.27, 0.2], belly: [0.86, 0.76, 0.58],
+          innerEar: [0.75, 0.6, 0.45], muzzle: [0.86, 0.75, 0.56], nose: [0.13, 0.1, 0.08],
+          eye: [0.3, 0.8, 1.0], blush: [0.8, 0.55, 0.45], scarf: [0.95, 0.22, 0.18],
+          scarfStripe: [1.0, 0.9, 0.6], paw: [0.2, 0.15, 0.1]
+        },
+        eyes: [0.15, 0.45, 0.85], crown: [0.8, 0.66, 0.35], crownGlow: [0.35, 0.25, 0.06],
+        gem: [0.4, 0.85, 1.0], gemGlow: [0.2, 0.6, 0.95], weakA: [0.7, 0.92, 1.0],
+        weakB: [1.0, 0.85, 0.45], weakGlow: [0.35, 0.65, 0.95], cubScarf: [0.35, 0.72, 1.0]
+      },
+      fx: { shock: [0.55, 0.85, 1.0], warn: [1.0, 0.6, 0.25], orb: [0.45, 0.75, 1.0], hit: [0.9, 0.97, 1.0] },
+      theme: {
+        env: { sunDir: SUN, sunColor: [1.0, 0.96, 0.84], skyAmbient: [0.50, 0.62, 0.80], groundAmbient: [0.35, 0.4, 0.45], fogColor: [0.80, 0.9, 0.99], fogNear: 160, fogFar: 500 },
+        sky: { top: [0.13, 0.42, 0.88], horizon: [0.72, 0.88, 1.0], bottom: [0.84, 0.92, 1.0], sun: [1.0, 0.9, 0.65], cloud: [1, 1, 1] },
+        sea: { visible: true, light: [1.0, 1.0, 1.0], shade: [0.78, 0.87, 0.97], fadeStart: 160, fadeEnd: 520 },
+        shadow: { center: [2, 5, -54], half: 72 }
+      },
+      banner: { kicker: 'Биом', title: 'САМОЛЁТ', sub: 'Летающая крепость и трап самолёта' },
+      gateName: 'Трап самолёта', openHint: 'Трап самолёта открыт!', objectiveClosed: 'Собери звёзды мёда и открой трап самолёта', objectiveOpen: 'Войди в сияние трапа самолёта',
+      gateClosedHint: 'До трапа самолёта: ещё %n звёзд', gateOpenToast: 'Трап самолёта открылся! Иди к сиянию',
+      lockedToast: 'Трап самолёта закрыт: не хватает %n звёзд мёда',
+      arenaTitle: 'КРЕПОСТЬ ГРОЗЫ', arenaBannerSub: 'Победи Капитана Грозу и спаси медвежат',
+      bossHint: 'Прыжок на сияние над короной — слабое место Капитана Грозы!',
+      arenaObjective: 'Прыгай на сияние над короной и уворачивайся от воздушных атак!',
+      retryToast: 'Капитан Гроза силён! Попробуй ещё раз — клетки снова заперты',
+      defeatToast: 'Капитан Гроза побеждён!',
+      checkpointNames: { 1: 'Трап самолёта', 2: 'Крепость Грозы' },
+      finalTexts: { kicker: 'Биом «Самолёт» пройден', title: 'Медвежата спасены!', sub: 'Ты победил Капитана Грозу на летающей крепости и освободил медвежат.', incomplete: 'В биоме «Самолёт» осталось ещё ' }
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* КОРАБЛЬ — море, палуба, мачты и Морской Владыка                      */
+    /* ------------------------------------------------------------------ */
+    ship: {
+      id: 'ship', displayName: 'КОРАБЛЬ', bossName: 'Морской Владыка', seed: 4404, requiredStars: 3,
+      pathStyle: 'deck',
+      palette: {
+        top: [0.62, 0.44, 0.26], side: [0.42, 0.27, 0.14], rock: [0.28, 0.2, 0.14],
+        pathA: [0.52, 0.36, 0.2], pathB: [0.4, 0.28, 0.14],
+        runeA: [0.95, 0.78, 0.35], runeB: [0.25, 0.8, 0.8], runeC: [0.9, 0.95, 0.9],
+        crystalA: [0.3, 0.8, 0.8], crystalB: [1.0, 0.82, 0.4], crystalGlow: [0.45, 0.9, 0.85],
+        gateA: [0.2, 0.75, 0.8], gateB: [1.0, 0.82, 0.4], gateC: [1.0, 0.95, 0.8],
+        cloudA: [1.0, 1.0, 1.0], cloudB: [0.84, 0.92, 0.98],
+        bar: [0.34, 0.28, 0.22], ped: [0.4, 0.27, 0.14], pedTop: [0.56, 0.4, 0.22],
+        accentA: [1.0, 0.82, 0.4], accentB: [0.25, 0.75, 0.8],
+        leafA: [0.2, 0.5, 0.35], leafB: [0.42, 0.68, 0.45],
+        glowA: [1.0, 0.75, 0.35], glowB: [0.3, 0.8, 0.85]
+      },
+      boss: {
+        palette: {
+          fur: [0.16, 0.34, 0.42], furDark: [0.09, 0.22, 0.29], belly: [0.6, 0.78, 0.8],
+          innerEar: [0.36, 0.55, 0.6], muzzle: [0.68, 0.8, 0.78], nose: [0.04, 0.08, 0.1],
+          eye: [0.6, 1.0, 0.85], blush: [0.35, 0.5, 0.5], scarf: [0.95, 0.35, 0.3],
+          scarfStripe: [1.0, 0.86, 0.45], paw: [0.08, 0.16, 0.22]
+        },
+        eyes: [0.15, 0.6, 0.45], crown: [1.0, 0.8, 0.35], crownGlow: [0.45, 0.3, 0.06],
+        gem: [0.75, 1.0, 0.95], gemGlow: [0.3, 0.8, 0.75], weakA: [0.75, 1.0, 0.95],
+        weakB: [1.0, 0.85, 0.45], weakGlow: [0.25, 0.7, 0.65], cubScarf: [0.3, 0.8, 0.8]
+      },
+      fx: { shock: [0.35, 0.85, 0.9], warn: [1.0, 0.75, 0.35], orb: [0.25, 0.65, 0.9], hit: [0.85, 1, 1] },
+      theme: {
+        env: { sunDir: SUN, sunColor: [1.0, 0.9, 0.72], skyAmbient: [0.48, 0.62, 0.78], groundAmbient: [0.28, 0.32, 0.33], fogColor: [0.76, 0.9, 0.96], fogNear: 140, fogFar: 420 },
+        sky: { top: [0.14, 0.45, 0.82], horizon: [0.72, 0.9, 0.97], bottom: [0.82, 0.93, 0.97], sun: [1.0, 0.88, 0.6], cloud: [1, 1, 1] },
+        sea: { visible: true, light: [0.32, 0.72, 0.88], shade: [0.06, 0.26, 0.45], fadeStart: 80, fadeEnd: 360 },
+        shadow: { center: [2, 5, -54], half: 72 }
+      },
+      banner: { kicker: 'Биом', title: 'КОРАБЛЬ', sub: 'Палуба, мачты и капитанский мостик' },
+      gateName: 'Капитанский мостик', openHint: 'Капитанский мостик открыт!', objectiveClosed: 'Собери звёзды мёда и открой капитанский мостик', objectiveOpen: 'Войди в сияние капитанского мостика',
+      gateClosedHint: 'До капитанского мостика: ещё %n звёзд', gateOpenToast: 'Капитанский мостик открылся! Иди к сиянию',
+      lockedToast: 'Капитанский мостик закрыт: не хватает %n звёзд мёда',
+      arenaTitle: 'ПАЛУБА ВЛАДЫКИ', arenaBannerSub: 'Победи Морского Владыку и спаси медвежат',
+      bossHint: 'Прыжок на сияние над короной — слабое место Морского Владыки!',
+      arenaObjective: 'Прыгай на сияние над короной и уворачивайся от ударов Владыки!',
+      retryToast: 'Морской Владыка силён! Попробуй ещё раз — клетки снова заперты',
+      defeatToast: 'Морской Владыка побеждён!',
+      checkpointNames: { 1: 'Капитанский мостик', 2: 'Палуба Владыки' },
+      finalTexts: { kicker: 'Биом «Корабль» пройден', title: 'Медвежата спасены!', sub: 'Ты победил Морского Владыку на палубе корабля и освободил медвежат.', incomplete: 'В биоме «Корабль» осталось ещё ' }
+    }
+  };
+
+  global.BiomeWorld = BiomeWorld;
+  global.BIOME_SPECS = BIOME_SPECS;
+})(window);
+
+</script>
+<script>
 /* Медвежата: Рай — игровая логика: управление, физика, камера, HUD, состояния */
 (function (global) {
   'use strict';
@@ -4451,9 +5726,13 @@ void main() {
       this.sparks = new ParticleSystem(gl, { max: 760, blend: 'additive', gravity: -3.0, drag: 1.3 });
       this.particleList = [this.petals, this.dust, this.sparks];
 
-      // ---- темы: Рай и логово Теневого Короля ----
-      this.theme = {
-        paradise: { env: this.world.env, sky: this.world.skyColors, sea: this.world.sea, shadow: this.world.shadow },
+      // ---- биомы и их темы ----
+      this.paradiseWorld = this.world;
+      this.worlds = { paradise: this.world };
+      this.biomeId = 'paradise';
+      this.themeBook = new Map();
+      this.themeBook.set(this.world, {
+        main: { env: this.world.env, sky: this.world.skyColors, sea: this.world.sea, shadow: this.world.shadow },
         arena: {
           env: {
             sunDir: this.world.env.sunDir,
@@ -4468,12 +5747,10 @@ void main() {
           sea: { light: [0.42, 0.35, 0.64], shade: [0.20, 0.15, 0.36], fadeStart: 60, fadeEnd: 215 },
           shadow: { center: [5, 16.5, -115.5], half: 44 }
         }
-      };
+      });
       this.themeGoal = 'paradise';
-      this.envCur = copyEnv(this.world.env);
-      this.skyCur = copySky(this.world.skyColors);
-      this.seaCur = copySea(this.world.sea);
-      this.shadowCur = { center: this.world.shadow.center.slice(), half: this.world.shadow.half };
+      this.applyWorldThemes(this.world);
+      this.snapThemeColors();
 
       // ---- босс ----
       this.inArena = false;
@@ -4497,6 +5774,7 @@ void main() {
       this.checkpointIndex = 0;
       this.portalCooldown = 0;
       this.best = null;
+      this.mapReturnState = 'title';
 
       this.keys = {};
       this.moveDir = [0, 0, 0];
@@ -4566,7 +5844,8 @@ void main() {
         'pause-sound', 'win-stars', 'win-time', 'win-best', 'win-note', 'win-kicker', 'win-title',
         'win-sub', 'win-bears', 'boss-hud', 'boss-pips', 'player-hearts', 'saved-count', 'hurt-overlay',
         'banner-kicker', 'banner-title', 'banner-sub', 'touch-controls', 'touch-stick', 'touch-knob',
-        'touch-jump', 'touch-run', 'rotate-hint'];
+        'touch-jump', 'touch-run', 'rotate-hint', 'biome-label', 'boss-name', 'screen-map',
+        'btn-map-title', 'btn-map-pause', 'btn-map-win', 'btn-map-back'];
       this.el = {};
       for (let i = 0; i < ids.length; i++) {
         const key = ids[i].replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); });
@@ -4577,6 +5856,7 @@ void main() {
       this.el.title = this.el.screenTitle;
       this.el.pause = this.el.screenPause;
       this.el.win = this.el.screenWin;
+      this.el.map = this.el.screenMap;
       this.el.banner = this.el.biomeBanner;
     }
 
@@ -4641,12 +5921,25 @@ void main() {
       click(this.el.btnResume, function () { this.resume(); });
       click(this.el.btnRestartPause, function () { this.restartRun(); });
       click(this.el.btnMenu, function () { this.goMenu(); });
-      click(this.el.btnAgain, function () { this.startGame(); });
+      click(this.el.btnAgain, function () { this.restartRun(); });
       click(this.el.btnMenuWin, function () { this.goMenu(); });
       click(this.el.btnHudPause, function () { this.pause(); });
       click(this.el.btnHudFullscreen, function () { this.toggleFullscreen(); });
       click(this.el.btnHudSound, function () { this.toggleMute(); });
       click(this.el.pauseSound, function () { this.toggleMute(); });
+      click(this.el.btnMapTitle, function () { this.openBiomeMap(); });
+      click(this.el.btnMapPause, function () { this.openBiomeMap(); });
+      click(this.el.btnMapWin, function () { this.openBiomeMap(); });
+      click(this.el.btnMapBack, function () { this.closeBiomeMap(); });
+      const biomeCards = document.querySelectorAll('#screen-map [data-biome]');
+      for (let i = 0; i < biomeCards.length; i++) {
+        (function (card) {
+          card.addEventListener('click', function (e) {
+            e.preventDefault();
+            self.startBiome(card.getAttribute('data-biome'));
+          });
+        })(biomeCards[i]);
+      }
 
       if (this.el.sens) {
         this.el.sens.addEventListener('input', function () {
@@ -4719,6 +6012,7 @@ void main() {
       if (this.el.title) this.el.title.classList.toggle('hidden', state !== 'title');
       if (this.el.pause) this.el.pause.classList.toggle('hidden', state !== 'paused');
       if (this.el.win) this.el.win.classList.toggle('hidden', state !== 'won');
+      if (this.el.map) this.el.map.classList.toggle('hidden', state !== 'hub');
       if (this.el.hud) this.el.hud.classList.toggle('hidden', !(state === 'playing' || state === 'paused' || state === 'won'));
       this.updateTouchUI();
     }
@@ -4754,18 +6048,23 @@ void main() {
 
     refreshHUD() {
       if (!this.el.starCount) return;
+      const w = this.world;
+      const label = (w.displayName || 'РАЙ');
+      if (this.el.biomeLabel) this.el.biomeLabel.textContent = 'БИОМ · ' + label;
+      if (this.el.bossName) this.el.bossName.textContent = w.bossName || 'Теневой Король';
       this.el.starCount.textContent = String(this.stars);
       this.el.starsTotal.textContent = '/ ' + this.totalStars;
-      const open = this.world.portal && this.world.portal.open;
+      const open = w.portal && w.portal.open;
       if (this.inArena) {
-        if (this.el.gateHint) this.el.gateHint.textContent = 'Босс: Теневой Король';
-        if (this.el.objective) this.el.objective.textContent = 'Двойной прыжок на сияние над короной — и уворачивайся от ударов!';
+        if (this.el.gateHint) this.el.gateHint.textContent = 'Босс: ' + (w.bossName || 'Теневой Король');
+        if (this.el.objective) this.el.objective.textContent = w.arenaObjective || 'Прыгай на сияние над короной и уворачивайся от ударов!';
       } else {
         if (this.el.gateHint) {
-          this.el.gateHint.textContent = open ? 'Радужные врата открыты!' : ('До врат: ещё ' + Math.max(0, this.required - this.stars) + ' звёзд');
+          const closedText = (w.gateClosedHint || 'До врат: ещё %n звёзд').replace('%n', String(Math.max(0, this.required - this.stars)));
+          this.el.gateHint.textContent = open ? (w.openHint || 'Врата открыты!') : closedText;
         }
         if (this.el.objective) {
-          this.el.objective.textContent = open ? 'Войди в сияние Радужных врат' : 'Собери звёзды мёда и открой Радужные врата';
+          this.el.objective.textContent = open ? (w.objectiveOpen || 'Войди в сияние врат') : (w.objectiveClosed || 'Собери звёзды мёда и открой врата');
         }
       }
       this.updateTimerText();
@@ -4783,9 +6082,10 @@ void main() {
     showBanner(kicker, title, sub) {
       const el = this.el.banner;
       if (!el) return;
-      if (this.el.bannerKicker) this.el.bannerKicker.textContent = kicker || 'Биом';
-      if (this.el.bannerTitle) this.el.bannerTitle.textContent = title || 'РАЙ';
-      if (this.el.bannerSub) this.el.bannerSub.textContent = sub || 'Небесные острова и Радужные врата';
+      const b = (this.world && this.world.banner) || {};
+      if (this.el.bannerKicker) this.el.bannerKicker.textContent = kicker || b.kicker || 'Биом';
+      if (this.el.bannerTitle) this.el.bannerTitle.textContent = title || b.title || 'РАЙ';
+      if (this.el.bannerSub) this.el.bannerSub.textContent = sub || b.sub || 'Небесные острова и Радужные врата';
       el.classList.remove('show');
       void el.offsetWidth;
       el.classList.add('show');
@@ -4839,6 +6139,94 @@ void main() {
       } else if (document.documentElement.requestFullscreen) {
         const p = document.documentElement.requestFullscreen();
         if (p && p.catch) p.catch(function () {});
+      }
+    }
+
+    /* ==================== биомы и карта ==================== */
+    applyWorldThemes(world) {
+      let book = this.themeBook.get(world);
+      if (!book) {
+        book = {
+          main: { env: world.env, sky: world.skyColors, sea: world.sea, shadow: world.shadow },
+          arena: world.themeArena || { env: world.env, sky: world.skyColors, sea: world.sea, shadow: world.shadow }
+        };
+        this.themeBook.set(world, book);
+      }
+      this.theme = { paradise: book.main, arena: book.arena };
+    }
+
+    snapThemeColors() {
+      const T = this.theme[this.themeGoal] || this.theme.paradise;
+      this.envCur = copyEnv(T.env);
+      this.skyCur = copySky(T.sky);
+      this.seaCur = copySea(T.sea);
+      this.shadowCur = { center: T.shadow.center.slice(), half: T.shadow.half };
+    }
+
+    getWorld(id) {
+      if (id === 'paradise') return this.paradiseWorld;
+      if (!this.worlds[id]) {
+        const spec = global.BIOME_SPECS && global.BIOME_SPECS[id];
+        if (!spec || !global.BiomeWorld) throw new Error('Неизвестный биом: ' + id);
+        this.worlds[id] = new global.BiomeWorld(this.renderer, spec);
+      }
+      return this.worlds[id];
+    }
+
+    switchWorld(id) {
+      const w = this.getWorld(id);
+      if (w !== this.world) {
+        const i = this.world.roots.indexOf(this.bear.root);
+        if (i >= 0) this.world.roots.splice(i, 1);
+        if (w.roots.indexOf(this.bear.root) < 0) w.roots.push(this.bear.root);
+        this.world = w;
+      }
+      this.biomeId = id;
+      this.required = w.requiredStars;
+      this.totalStars = w.totalStars;
+      this.themeGoal = 'paradise';
+      this.applyWorldThemes(w);
+      this.snapThemeColors();
+      this.refreshHUD();
+    }
+
+    startBiome(id) {
+      if (id !== 'paradise' && !(global.BIOME_SPECS && global.BIOME_SPECS[id])) return;
+      this.audio.start();
+      this.audio.click();
+      try {
+        this.switchWorld(id);
+      } catch (err) {
+        console.error(err);
+        this.showToast('Не удалось открыть биом: ' + ((err && err.message) || err), 3.4, '⚠');
+        this.switchWorld('paradise');
+      }
+      this.beginRun(true);
+    }
+
+    openBiomeMap() {
+      if (!(this.state === 'title' || this.state === 'paused' || this.state === 'won')) return;
+      this.mapReturnState = this.state;
+      this.audio.click();
+      this.audio.setPaused(true);
+      this.releasePointerLock();
+      this.keys = {};
+      this.jumpHeld = false;
+      this.setState('hub');
+    }
+
+    closeBiomeMap() {
+      if (this.state !== 'hub') return;
+      this.audio.click();
+      const back = this.mapReturnState || 'title';
+      if (back === 'paused') {
+        this.audio.setPaused(true);
+        this.setState('paused');
+      } else if (back === 'won') {
+        this.audio.setPaused(false);
+        this.setState('won');
+      } else {
+        this.goMenu();
       }
     }
 
@@ -4930,6 +6318,7 @@ void main() {
     startGame() {
       this.audio.start();
       this.audio.click();
+      this.switchWorld('paradise');
       this.beginRun(true);
     }
 
@@ -4971,6 +6360,7 @@ void main() {
       this.releasePointerLock();
       this.audio.setPaused(false);
       this.audio.click();
+      if (this.world !== this.paradiseWorld) this.switchWorld('paradise');
       this.resetRun();
       this.setState('title');
     }
@@ -4986,9 +6376,10 @@ void main() {
         this.best = this.runTime;
         this.saveSetting('mr_best', this.best.toFixed(2));
       }
-      if (this.el.winKicker) this.el.winKicker.textContent = 'Финал «Рай» пройдено';
-      if (this.el.winTitle) this.el.winTitle.textContent = 'Медвежата спасены!';
-      if (this.el.winSub) this.el.winSub.textContent = 'Ты победил Теневого Короля и освободил всех медвежат из клеток.';
+      const ft = this.world.finalTexts || {};
+      if (this.el.winKicker) this.el.winKicker.textContent = ft.kicker || 'Финал биома пройден';
+      if (this.el.winTitle) this.el.winTitle.textContent = ft.title || 'Медвежата спасены!';
+      if (this.el.winSub) this.el.winSub.textContent = ft.sub || 'Ты освободил всех медвежат из клеток.';
       if (this.el.winStars) this.el.winStars.textContent = this.stars + ' / ' + this.totalStars;
       if (this.el.winBears) this.el.winBears.textContent = this.boss.saved + ' / ' + this.boss.maxHp;
       if (this.el.winTime) this.el.winTime.textContent = formatTime(this.runTime);
@@ -4996,7 +6387,7 @@ void main() {
       if (this.el.winNote) {
         this.el.winNote.textContent = this.stars >= this.totalStars
           ? 'Все звёзды мёда собраны — идеальное прохождение!'
-          : 'В Раю осталось ещё ' + (this.totalStars - this.stars) + ' звёзд мёда. Соберёшь все — получишь идеальный результат!';
+          : (ft.incomplete || 'Осталось ещё ') + (this.totalStars - this.stars) + ' звёзд мёда. Соберёшь все — получишь идеальный результат!';
       }
       if (this.el.bossHud) this.el.bossHud.classList.add('hidden');
       this.cam.winAngle = this.cam.yaw;
@@ -5051,7 +6442,7 @@ void main() {
           return;
         }
         if (code === 'Space' || code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' || code === 'ArrowRight') {
-          if (game.state === 'playing' || game.state === 'title') e.preventDefault();
+          if (game.state === 'playing' || game.state === 'title' || game.state === 'hub') e.preventDefault();
         }
         game.keys[code] = true;
         if (e.repeat) return;
@@ -5072,7 +6463,15 @@ void main() {
         } else if (game.state === 'title') {
           if (code === 'Enter' || code === 'Space') game.startGame();
         } else if (game.state === 'won') {
-          if (code === 'Enter') game.startGame();
+          if (code === 'Enter') game.restartRun();
+        } else if (game.state === 'hub') {
+          if (code === 'Escape') {
+            game.closeBiomeMap();
+          } else {
+            const order = ['paradise', 'ad', 'god', 'plane', 'ship'];
+            const idx = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(code);
+            if (idx >= 0) game.startBiome(order[idx]);
+          }
         }
       });
 
@@ -5483,7 +6882,7 @@ void main() {
       if (this.stars >= this.required && !wasOpen) {
         this.world.setPortalOpen(true);
         this.audio.gateOpen();
-        this.showToast('Радужные врата открылись! Иди к сиянию', 3.2, '❖');
+        this.showToast(this.world.gateOpenToast || 'Врата открылись! Иди к сиянию', 3.2, '❖');
       } else if (this.stars >= this.totalStars) {
         this.showToast('Все звёзды мёда собраны!', 2.6, '★');
       }
@@ -5503,7 +6902,9 @@ void main() {
           this.checkpointIndex = i;
           this.world.setCheckpointVisual(i, true);
           this.audio.checkpoint();
-          this.showToast('Чекпоинт: «' + CHECKPOINT_NAMES[i] + '»', 2.4, '⚑');
+          const cpNames = this.world.checkpointNames || CHECKPOINT_NAMES;
+          const cpName = cpNames[i] || CHECKPOINT_NAMES[i] || 'Чекпоинт';
+          this.showToast('Чекпоинт: «' + cpName + '»', 2.4, '⚑');
           this.spawnRing(cp.respawn[0], cp.respawn[1] + 0.3, cp.respawn[2], [1, 0.82, 0.48], 20);
           this.refreshHUD();
         }
@@ -5522,7 +6923,8 @@ void main() {
         } else if (this.portalCooldown <= 0) {
           this.portalCooldown = 3.0;
           this.audio.locked();
-          this.showToast('Врата закрыты: не хватает ' + (this.required - this.stars) + ' звёзд мёда', 2.6, '❖');
+          const lockedText = (this.world.lockedToast || 'Врата закрыты: не хватает %n звёзд мёда').replace('%n', String(this.required - this.stars));
+          this.showToast(lockedText, 2.6, '❖');
         }
       }
     }
@@ -5649,6 +7051,7 @@ void main() {
       const el = this.el.bossHud;
       if (!el) return;
       const B = this.boss;
+      if (this.el.bossName) this.el.bossName.textContent = this.world.bossName || 'Теневой Король';
       el.classList.toggle('hidden', !(this.inArena && B.active));
       const pips = this.el.bossPips ? this.el.bossPips.children : [];
       for (let i = 0; i < pips.length; i++) pips[i].classList.toggle('lost', i >= B.hp);
@@ -5661,10 +7064,11 @@ void main() {
       if (this.inArena || this.state !== 'playing') return;
       this.inArena = true;
       this.themeGoal = 'arena';
-      this.checkpointIndex = 3;
-      const cp = this.world.checkpoints[3];
+      const ci = (this.world.arenaCheckpointIndex === undefined) ? 3 : this.world.arenaCheckpointIndex;
+      this.checkpointIndex = ci;
+      const cp = this.world.checkpoints[ci];
       if (cp) cp.active = true;
-      this.world.setCheckpointVisual(3, true);
+      this.world.setCheckpointVisual(ci, true);
       this.resetBossFight();
       this.showBossFight();
       this.placeArenaPlayer();
@@ -5677,8 +7081,8 @@ void main() {
       this.toastTimer = 0;
       this.toastGap = 0;
       if (this.el.toast) this.el.toast.classList.remove('show');
-      this.showBanner('Финал биома', 'ЛОГОВО КОРОЛЯ', 'Победи Теневого Короля и спаси медвежат');
-      this.showToast('Двойной прыжок на сияние над короной — это слабое место Короля!', 3.4, '♛');
+      this.showBanner('Финал биома', this.world.arenaTitle || 'ЛОГОВО КОРОЛЯ', this.world.arenaBannerSub || 'Победи босса и спаси медвежат');
+      this.showToast(this.world.bossHint || 'Прыгай на сияние над короной — это слабое место босса!', 3.4, '♛');
       this.audio.bossRoar();
       this.refreshHUD();
       this.updateBossHUD();
@@ -5689,7 +7093,7 @@ void main() {
       this.resetBossFight();
       this.showBossFight();
       this.placeArenaPlayer();
-      this.showToast('Король силён! Попробуй ещё раз — клетки снова заперты', 2.8, '☠');
+      this.showToast(this.world.retryToast || 'Босс силён! Попробуй ещё раз — клетки снова заперты', 2.8, '☠');
       this.refreshHUD();
       this.updateBossHUD();
     }
@@ -5786,7 +7190,7 @@ void main() {
       B.shockwaves.length = 0;
       B.orbs.length = 0;
       this.audio.bossDefeat();
-      this.showToast('Теневой Король побеждён!', 2.8, '★');
+      this.showToast(this.world.defeatToast || 'Босс побеждён!', 2.8, '★');
       this.shake = Math.max(this.shake, 0.4);
       const root = A.boss.root;
       for (let k = 0; k < 6; k++) {
@@ -5814,7 +7218,7 @@ void main() {
       if (B.hearts <= 0) {
         B.retryPending = true;
         B.invulnPlayer = 99;
-        this.showToast('Король силён! Попробуй ещё раз — клетки снова заперты', 2.8, '☠');
+        this.showToast(this.world.retryToast || 'Босс силён! Попробуй ещё раз — клетки снова заперты', 2.8, '☠');
       }
     }
 
@@ -6243,13 +7647,13 @@ void main() {
 
     tick(dt) {
       this.time += dt;
-      if (this.state !== 'paused') {
+      if (this.state !== 'paused' && this.state !== 'hub') {
         this.worldTime += dt;
         this.updateTheme(dt);
       }
       this.world.update(this.worldTime, dt);
 
-      if (this.state !== 'paused') {
+      if (this.state !== 'paused' && this.state !== 'hub') {
         this.updateAmbient(dt);
         this.updateParticles(dt);
       }
